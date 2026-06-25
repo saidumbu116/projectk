@@ -1,0 +1,2116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GATE 2027 Engineering Mathematics Handbook - Handwritten style premium revision notes with formulas, shortcuts and tricks">
+    <title>GATE 2027 — Engineering Mathematics Handbook 📘</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Kalam:wght@300;400;700&family=Patrick+Hand&family=Indie+Flower&family=Architects+Daughter&family=Gloria+Hallelujah&family=Coming+Soon&family=Outfit:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+            svg: { fontCache: 'global' },
+            startup: { ready: () => { MathJax.startup.defaultReady(); } }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+    <style>
+        :root {
+            --ink-blue: #1a3a6b;
+            --ink-dark: #0f1e3d;
+            --ink-light: #2c5aa0;
+            --ink-red: #c0392b;
+            --ink-red-light: #e74c3c;
+            --ink-green: #1e8449;
+            --ink-orange: #d35400;
+            --ink-purple: #6c3483;
+            --paper-bg: #fdf8ec;
+            --paper-line: #c8d8e8;
+            --paper-margin: #e8b4b4;
+            --paper-shadow: rgba(0,0,0,0.08);
+            --highlight-yellow: rgba(255, 235, 59, 0.35);
+            --highlight-green: rgba(76, 175, 80, 0.2);
+            --highlight-pink: rgba(233, 30, 99, 0.12);
+            --box-border: #1a3a6b;
+            --star-color: #f39c12;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Kalam', cursive;
+            background: #e8e0d0;
+            color: var(--ink-blue);
+            line-height: 1.85;
+            font-size: 1.05rem;
+        }
+
+        /* ===== NOTEBOOK PAGE ===== */
+        .notebook-page {
+            max-width: 850px;
+            margin: 30px auto;
+            background: var(--paper-bg);
+            background-image:
+                repeating-linear-gradient(
+                    transparent,
+                    transparent 31px,
+                    var(--paper-line) 31px,
+                    var(--paper-line) 32px
+                );
+            padding: 40px 60px 50px 80px;
+            position: relative;
+            box-shadow:
+                0 2px 15px var(--paper-shadow),
+                0 0 0 1px rgba(0,0,0,0.05),
+                inset 0 0 80px rgba(0,0,0,0.02);
+            min-height: 600px;
+            border-radius: 2px;
+        }
+
+        /* Red margin line */
+        .notebook-page::before {
+            content: '';
+            position: absolute;
+            left: 65px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--paper-margin);
+            opacity: 0.7;
+        }
+
+        /* Hole punches */
+        .notebook-page::after {
+            content: '';
+            position: absolute;
+            left: 25px;
+            top: 50px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--paper-bg);
+            border: 2px solid #ccc;
+            box-shadow:
+                0 200px 0 -2px var(--paper-bg), 0 200px 0 0 #ccc,
+                0 400px 0 -2px var(--paper-bg), 0 400px 0 0 #ccc,
+                0 600px 0 -2px var(--paper-bg), 0 600px 0 0 #ccc;
+        }
+
+        /* ===== COVER PAGE ===== */
+        .cover-page {
+            max-width: 850px;
+            margin: 40px auto 30px;
+            background: linear-gradient(160deg, #1a237e, #283593, #1565c0);
+            padding: 80px 60px;
+            border-radius: 4px;
+            text-align: center;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+        }
+
+        .cover-page::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.05), transparent 50%),
+                        radial-gradient(circle at 70% 70%, rgba(255,255,255,0.03), transparent 50%);
+        }
+
+        .cover-content { position: relative; z-index: 1; }
+
+        .cover-badge {
+            display: inline-block;
+            padding: 6px 24px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .cover-title {
+            font-family: 'Caveat', cursive;
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .cover-subtitle {
+            font-family: 'Patrick Hand', cursive;
+            font-size: 1.5rem;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 40px;
+        }
+
+        .cover-volumes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            text-align: left;
+            margin-top: 40px;
+        }
+
+        .cover-vol {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 10px;
+            padding: 14px 18px;
+            font-family: 'Kalam', cursive;
+            font-size: 0.9rem;
+        }
+
+        .cover-vol-title {
+            font-family: 'Caveat', cursive;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #fdd835;
+            margin-bottom: 4px;
+        }
+
+        .cover-vol-topics {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.82rem;
+            line-height: 1.5;
+        }
+
+        .cover-footer {
+            margin-top: 50px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            color: rgba(255,255,255,0.4);
+            letter-spacing: 1px;
+        }
+
+        /* ===== HANDWRITING STYLES ===== */
+        .hw-title {
+            font-family: 'Caveat', cursive;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--ink-dark);
+            margin-bottom: 6px;
+            border-bottom: 3px solid var(--ink-blue);
+            display: inline-block;
+            padding-bottom: 2px;
+            transform: rotate(-0.5deg);
+        }
+
+        .hw-subtitle {
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--ink-light);
+            margin: 20px 0 8px;
+            text-decoration: underline;
+            text-decoration-style: wavy;
+            text-decoration-color: var(--ink-light);
+            text-underline-offset: 4px;
+        }
+
+        .hw-section {
+            font-family: 'Caveat', cursive;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--ink-red);
+            margin: 16px 0 6px;
+        }
+
+        .hw-text {
+            font-family: 'Kalam', cursive;
+            font-size: 1rem;
+            color: var(--ink-blue);
+            line-height: 1.9;
+        }
+
+        .hw-note {
+            font-family: 'Patrick Hand', cursive;
+            font-size: 0.95rem;
+            color: var(--ink-blue);
+        }
+
+        /* ===== RED INK ===== */
+        .red { color: var(--ink-red); }
+        .red-bold { color: var(--ink-red); font-weight: 700; }
+        .green { color: var(--ink-green); }
+        .orange { color: var(--ink-orange); }
+        .purple { color: var(--ink-purple); }
+
+        /* ===== HIGHLIGHTED TEXT ===== */
+        .hl-yellow {
+            background: var(--highlight-yellow);
+            padding: 1px 4px;
+            border-radius: 2px;
+        }
+
+        .hl-green {
+            background: var(--highlight-green);
+            padding: 1px 4px;
+            border-radius: 2px;
+        }
+
+        .hl-pink {
+            background: var(--highlight-pink);
+            padding: 1px 4px;
+            border-radius: 2px;
+        }
+
+        /* ===== FORMULA BOX (hand-drawn style) ===== */
+        .formula-box {
+            border: 2.5px solid var(--ink-blue);
+            border-radius: 3px;
+            padding: 14px 20px;
+            margin: 12px 0;
+            background: rgba(255,255,255,0.5);
+            text-align: center;
+            font-size: 1.05rem;
+            position: relative;
+            transform: rotate(-0.3deg);
+        }
+
+        .formula-box::before {
+            content: '📦';
+            position: absolute;
+            top: -12px;
+            left: 10px;
+            font-size: 0.9rem;
+            background: var(--paper-bg);
+            padding: 0 4px;
+        }
+
+        .formula-box.red-box {
+            border-color: var(--ink-red);
+            background: rgba(192, 57, 43, 0.04);
+        }
+
+        .formula-box.red-box::before {
+            content: '🟥';
+        }
+
+        .formula-box.green-box {
+            border-color: var(--ink-green);
+            background: rgba(30, 132, 73, 0.04);
+        }
+
+        .formula-box.green-box::before {
+            content: '✅';
+        }
+
+        .formula-box.star-box {
+            border-color: var(--star-color);
+            border-style: dashed;
+            background: rgba(243, 156, 18, 0.05);
+        }
+
+        .formula-box.star-box::before {
+            content: '⭐';
+        }
+
+        .formula-label {
+            font-family: 'Caveat', cursive;
+            font-size: 0.85rem;
+            color: var(--ink-red);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+
+        /* ===== SHORTCUT BOX ===== */
+        .shortcut-box {
+            background: linear-gradient(135deg, rgba(243, 156, 18, 0.08), rgba(231, 76, 60, 0.06));
+            border-left: 4px solid var(--star-color);
+            border-radius: 0 8px 8px 0;
+            padding: 12px 18px;
+            margin: 14px 0;
+            font-family: 'Kalam', cursive;
+        }
+
+        .shortcut-box .shortcut-title {
+            font-family: 'Caveat', cursive;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--ink-orange);
+            margin-bottom: 4px;
+        }
+
+        /* ===== TRICK BOX ===== */
+        .trick-box {
+            background: linear-gradient(135deg, rgba(192, 57, 43, 0.06), rgba(231, 76, 60, 0.04));
+            border: 2px dashed var(--ink-red);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin: 14px 0;
+            font-family: 'Kalam', cursive;
+            transform: rotate(0.2deg);
+        }
+
+        .trick-box .trick-title {
+            font-family: 'Caveat', cursive;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--ink-red);
+            margin-bottom: 4px;
+        }
+
+        /* ===== MISTAKE BOX ===== */
+        .mistake-box {
+            background: rgba(231, 76, 60, 0.06);
+            border-left: 4px solid var(--ink-red-light);
+            border-radius: 0 6px 6px 0;
+            padding: 12px 18px;
+            margin: 14px 0;
+        }
+
+        .mistake-box .mistake-title {
+            font-family: 'Caveat', cursive;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--ink-red-light);
+        }
+
+        /* ===== GATE PATTERN BOX ===== */
+        .gate-box {
+            background: linear-gradient(135deg, rgba(26, 58, 107, 0.06), rgba(44, 90, 160, 0.04));
+            border: 2px solid var(--ink-blue);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin: 14px 0;
+        }
+
+        .gate-box .gate-title {
+            font-family: 'Caveat', cursive;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--ink-blue);
+        }
+
+        /* ===== SUMMARY PAGE ===== */
+        .summary-page {
+            background: linear-gradient(135deg, rgba(26, 58, 107, 0.04), rgba(253, 216, 53, 0.06));
+            border: 3px solid var(--ink-blue);
+            border-radius: 6px;
+            padding: 24px;
+            margin: 24px 0;
+        }
+
+        .summary-page h3 {
+            font-family: 'Caveat', cursive;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--ink-dark);
+            text-align: center;
+            margin-bottom: 14px;
+            border-bottom: 2px solid var(--ink-blue);
+            padding-bottom: 6px;
+        }
+
+        .summary-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .summary-list li {
+            padding: 4px 0 4px 24px;
+            position: relative;
+            font-family: 'Kalam', cursive;
+            font-size: 0.95rem;
+        }
+
+        .summary-list li::before {
+            content: '→';
+            position: absolute;
+            left: 4px;
+            color: var(--ink-red);
+            font-weight: 700;
+        }
+
+        /* ===== VOLUME HEADER ===== */
+        .volume-header {
+            text-align: center;
+            padding: 30px 20px;
+            margin-bottom: 10px;
+        }
+
+        .volume-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--ink-red);
+            margin-bottom: 8px;
+        }
+
+        .volume-title {
+            font-family: 'Caveat', cursive;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--ink-dark);
+        }
+
+        .volume-pages {
+            font-family: 'Patrick Hand', cursive;
+            font-size: 0.95rem;
+            color: #888;
+            margin-top: 4px;
+        }
+
+        /* ===== PAGE NUMBER ===== */
+        .page-num {
+            text-align: center;
+            font-family: 'Patrick Hand', cursive;
+            font-size: 0.85rem;
+            color: #999;
+            padding-top: 20px;
+            border-top: 1px dashed #ddd;
+            margin-top: 30px;
+        }
+
+        /* ===== DIVIDER ===== */
+        .hw-divider {
+            border: none;
+            border-top: 2px dashed var(--paper-line);
+            margin: 24px 0;
+        }
+
+        .hw-divider-thick {
+            border: none;
+            border-top: 3px solid var(--ink-blue);
+            margin: 30px 0;
+            opacity: 0.3;
+        }
+
+        /* ===== TWO COLUMN ===== */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .three-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+        }
+
+        /* ===== TABLE ===== */
+        .hw-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-family: 'Kalam', cursive;
+            font-size: 0.92rem;
+        }
+
+        .hw-table th {
+            background: rgba(26, 58, 107, 0.08);
+            border: 2px solid var(--ink-blue);
+            padding: 8px 12px;
+            text-align: left;
+            font-family: 'Caveat', cursive;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--ink-dark);
+        }
+
+        .hw-table td {
+            border: 1px solid rgba(26, 58, 107, 0.2);
+            padding: 6px 12px;
+        }
+
+        .hw-table tr:hover td {
+            background: rgba(255, 235, 59, 0.1);
+        }
+
+        /* ===== ARROW LIST ===== */
+        .arrow-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .arrow-list li {
+            padding: 3px 0 3px 22px;
+            position: relative;
+            font-family: 'Kalam', cursive;
+        }
+
+        .arrow-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 4px;
+            color: var(--ink-blue);
+            font-weight: 700;
+        }
+
+        /* ===== STAR LIST ===== */
+        .star-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .star-list li {
+            padding: 3px 0 3px 24px;
+            position: relative;
+            font-family: 'Kalam', cursive;
+        }
+
+        .star-list li::before {
+            content: '⭐';
+            position: absolute;
+            left: 0;
+            font-size: 0.8rem;
+        }
+
+        /* ===== MARGIN NOTE ===== */
+        .margin-note {
+            position: relative;
+            float: right;
+            width: 120px;
+            margin-left: 16px;
+            margin-bottom: 8px;
+            padding: 8px;
+            background: rgba(243, 156, 18, 0.08);
+            border: 1px dashed var(--star-color);
+            border-radius: 4px;
+            font-family: 'Caveat', cursive;
+            font-size: 0.85rem;
+            color: var(--ink-orange);
+            transform: rotate(1deg);
+            text-align: center;
+        }
+
+        /* ===== UNDERLINE STYLES ===== */
+        .ul-wavy {
+            text-decoration: underline;
+            text-decoration-style: wavy;
+            text-decoration-color: var(--ink-red);
+            text-underline-offset: 3px;
+        }
+
+        .ul-double {
+            border-bottom: 3px double var(--ink-blue);
+            padding-bottom: 1px;
+        }
+
+        /* ===== DOWNLOAD TOOLBAR ===== */
+        .download-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26, 35, 126, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 10px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .download-bar-title {
+            font-family: 'Caveat', cursive;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .download-bar-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .dl-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 18px;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .dl-btn:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-1px);
+        }
+
+        .dl-btn-pdf { border-color: #ef5350; color: #ef9a9a; }
+        .dl-btn-pdf:hover { background: rgba(239, 83, 80, 0.2); }
+
+        .dl-btn-html { border-color: #42a5f5; color: #90caf9; }
+        .dl-btn-html:hover { background: rgba(66, 165, 245, 0.2); }
+
+        .dl-btn-wa { border-color: #66bb6a; color: #a5d6a7; }
+        .dl-btn-wa:hover { background: rgba(102, 187, 106, 0.2); }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 60px;
+            right: 24px;
+            background: rgba(46, 125, 50, 0.9);
+            backdrop-filter: blur(10px);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            z-index: 10000;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s;
+            pointer-events: none;
+        }
+        .toast.show { opacity: 1; transform: translateY(0); }
+
+        /* ===== NAVIGATION DOTS ===== */
+        .nav-dots {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 999;
+        }
+
+        .nav-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(26, 58, 107, 0.2);
+            border: 2px solid rgba(26, 58, 107, 0.3);
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .nav-dot:hover, .nav-dot.active {
+            background: var(--ink-blue);
+            border-color: var(--ink-blue);
+            transform: scale(1.3);
+        }
+
+        .nav-dot .dot-tooltip {
+            position: absolute;
+            right: 22px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--ink-dark);
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 600;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+        }
+
+        .nav-dot:hover .dot-tooltip { opacity: 1; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .notebook-page { padding: 24px 20px 30px 30px; margin: 16px 8px; }
+            .notebook-page::before { left: 18px; }
+            .notebook-page::after { display: none; }
+            .cover-page { padding: 50px 24px; margin: 16px 8px; }
+            .cover-title { font-size: 2.2rem; }
+            .hw-title { font-size: 1.6rem; }
+            .two-col, .three-col { grid-template-columns: 1fr; }
+            .nav-dots { display: none; }
+            .download-bar { flex-direction: column; text-align: center; }
+            .margin-note { float: none; width: auto; margin: 10px 0; }
+            body { padding-top: 100px; }
+        }
+
+        @media (min-width: 769px) {
+            body { padding-top: 56px; }
+        }
+
+        /* ===== PRINT ===== */
+        @media print {
+            .download-bar, .nav-dots, .toast { display: none !important; }
+            body { background: #fff; padding-top: 0; }
+            .notebook-page {
+                box-shadow: none;
+                margin: 0;
+                max-width: 100%;
+                page-break-after: always;
+                border: 1px solid #ddd;
+            }
+            .cover-page { page-break-after: always; }
+        }
+
+        /* ===== HAND-DRAWN ARROW ===== */
+        .arrow-right::after {
+            content: ' →';
+            color: var(--ink-red);
+            font-weight: 700;
+        }
+
+        /* Circled numbers */
+        .circled {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid var(--ink-blue);
+            font-family: 'Caveat', cursive;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-right: 4px;
+        }
+
+        /* Check marks */
+        .check::before { content: '✓ '; color: var(--ink-green); font-weight: 700; }
+    </style>
+</head>
+<body>
+
+<!-- Download Bar -->
+<div class="download-bar" id="downloadBar">
+    <div class="download-bar-title">📘 GATE 2027 Maths Handbook</div>
+    <div class="download-bar-actions">
+        <button onclick="downloadPDF()" class="dl-btn dl-btn-pdf">📄 Save PDF</button>
+        <button onclick="downloadHTML()" class="dl-btn dl-btn-html">💾 Download & Share</button>
+        <button onclick="shareWhatsApp()" class="dl-btn dl-btn-wa">💬 WhatsApp</button>
+        <button onclick="shareTelegram()" class="dl-btn">✈️ Telegram</button>
+        <button onclick="copyLink()" class="dl-btn">🔗 Copy Link</button>
+    </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Navigation Dots -->
+<div class="nav-dots">
+    <div class="nav-dot active" onclick="scrollToSection('cover')"><span class="dot-tooltip">Cover</span></div>
+    <div class="nav-dot" onclick="scrollToSection('vol1')"><span class="dot-tooltip">Vol 1: Logarithms</span></div>
+    <div class="nav-dot" onclick="scrollToSection('vol2')"><span class="dot-tooltip">Vol 2: Trigonometry</span></div>
+    <div class="nav-dot" onclick="scrollToSection('vol3')"><span class="dot-tooltip">Vol 3: Calculus</span></div>
+    <div class="nav-dot" onclick="scrollToSection('vol4')"><span class="dot-tooltip">Vol 4: Integration</span></div>
+    <div class="nav-dot" onclick="scrollToSection('vol5')"><span class="dot-tooltip">Vol 5: Advanced</span></div>
+</div>
+
+<!-- ============================================================ -->
+<!-- COVER PAGE -->
+<!-- ============================================================ -->
+<div class="cover-page" id="cover">
+    <div class="cover-content">
+        <div class="cover-badge">Premium Handwritten Notes • 2027 Edition</div>
+        <div class="cover-title">📘 Engineering Mathematics<br>Complete Handbook</div>
+        <div class="cover-subtitle">GATE 2027 • ECE / EE / CS / IN</div>
+
+        <div style="margin:30px auto;max-width:500px;font-family:'Kalam',cursive;font-size:0.95rem;color:rgba(255,255,255,0.7);line-height:1.7;">
+            Every formula • Every shortcut • Every trick<br>
+            Designed for <span style="color:#fdd835;font-weight:700;">last-minute revision</span> in 1-2 hours
+        </div>
+
+        <div class="cover-volumes">
+            <div class="cover-vol">
+                <div class="cover-vol-title">Volume 1 (Pg 1-10)</div>
+                <div class="cover-vol-topics">✅ Logarithms<br>✅ Exponentials</div>
+            </div>
+            <div class="cover-vol">
+                <div class="cover-vol-title">Volume 2 (Pg 11-20)</div>
+                <div class="cover-vol-topics">✅ Trigonometry<br>✅ Inverse Trig</div>
+            </div>
+            <div class="cover-vol">
+                <div class="cover-vol-title">Volume 3 (Pg 21-30)</div>
+                <div class="cover-vol-topics">✅ Limits<br>✅ Differentiation</div>
+            </div>
+            <div class="cover-vol">
+                <div class="cover-vol-title">Volume 4 (Pg 31-40)</div>
+                <div class="cover-vol-topics">✅ Integration<br>✅ Matrices & Determinants</div>
+            </div>
+            <div class="cover-vol">
+                <div class="cover-vol-title">Volume 5 (Pg 41-55)</div>
+                <div class="cover-vol-topics">✅ Complex Numbers<br>✅ Diff. Equations<br>✅ Probability<br>✅ Vector Calculus<br>✅ Last-Minute Revision</div>
+            </div>
+        </div>
+
+        <div class="cover-footer">
+            Like premium ACE / Made Easy notes — but digital & shareable<br>
+            🎯 Covers 13 marks of GATE (guaranteed!)
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- VOLUME 1: LOGARITHMS & EXPONENTIALS -->
+<!-- ============================================================ -->
+<div class="notebook-page" id="vol1">
+    <div class="volume-header">
+        <div class="volume-label">Volume 1</div>
+        <div class="volume-title">📒 Logarithms & Exponential Functions</div>
+        <div class="volume-pages">Pages 1 – 10</div>
+    </div>
+</div>
+
+<!-- Page 1: Logarithms Basics -->
+<div class="notebook-page">
+    <div class="hw-title">Chapter 1: Logarithms 📝</div>
+
+    <div class="hw-subtitle">1.1 Definition</div>
+    <p class="hw-text">If $a^x = N$, then $\log_a N = x$</p>
+    <p class="hw-note">Here: $a$ = base (>0, ≠1), $N$ > 0, $x$ = logarithm</p>
+
+    <div class="formula-box">
+        <div class="formula-label">Fundamental Identity</div>
+        $a^{\log_a N} = N$
+    </div>
+
+    <div class="hw-subtitle">1.2 Types of Logarithms</div>
+    <ul class="arrow-list">
+        <li><span class="red-bold">Common log:</span> $\log_{10} N$ = $\log N$ (base 10)</li>
+        <li><span class="red-bold">Natural log:</span> $\log_e N$ = $\ln N$ (base $e = 2.71828...$)</li>
+    </ul>
+
+    <div class="formula-box green-box">
+        <div class="formula-label">Conversion</div>
+        $\ln N = 2.303 \times \log_{10} N$
+    </div>
+
+    <div class="hw-subtitle">1.3 Properties of Logarithms</div>
+
+    <div class="formula-box">
+        $\log_a(MN) = \log_a M + \log_a N$ <span class="red">&nbsp;← Product Rule</span>
+    </div>
+
+    <div class="formula-box">
+        $\log_a\left(\frac{M}{N}\right) = \log_a M - \log_a N$ <span class="red">&nbsp;← Quotient Rule</span>
+    </div>
+
+    <div class="formula-box red-box">
+        $\log_a M^n = n \cdot \log_a M$ <span class="red">&nbsp;← Power Rule ⭐</span>
+    </div>
+
+    <div class="formula-box">
+        $\log_a a = 1$ &nbsp;&nbsp;&nbsp; $\log_a 1 = 0$
+    </div>
+
+    <div class="formula-box star-box">
+        <div class="formula-label">⭐ Change of Base (GATE Favorite!)</div>
+        $\log_a N = \frac{\log_b N}{\log_b a} = \frac{\ln N}{\ln a}$
+    </div>
+
+    <div class="shortcut-box">
+        <div class="shortcut-title">⭐ GATE Shortcut</div>
+        $\log_a b \times \log_b a = 1$ &nbsp;(Always! Reciprocal relationship)<br>
+        $\log_a b \times \log_b c \times \log_c a = 1$ &nbsp;(Chain rule)
+    </div>
+
+    <div class="trick-box">
+        <div class="trick-title">🧠 Memory Trick — "Log Rules"</div>
+        <span class="red-bold">P</span>roduct → <span class="red-bold">P</span>lus (add logs)<br>
+        <span class="red-bold">Q</span>uotient → s<span class="red-bold">Q</span>uash (subtract logs)<br>
+        <span class="red-bold">P</span>ower → <span class="red-bold">P</span>ull down (multiply)
+    </div>
+
+    <div class="page-num">— Page 1 —</div>
+</div>
+
+<!-- Page 2: More Log Properties -->
+<div class="notebook-page">
+    <div class="hw-subtitle">1.4 Important Values to Remember</div>
+
+    <table class="hw-table">
+        <tr><th>Value</th><th>$\log_{10}$</th><th>$\ln$ (natural)</th></tr>
+        <tr><td>$\log 2$</td><td>$0.3010$</td><td>$0.6931$</td></tr>
+        <tr><td>$\log 3$</td><td>$0.4771$</td><td>$1.0986$</td></tr>
+        <tr><td>$\log 5$</td><td>$0.6990$</td><td>$1.6094$</td></tr>
+        <tr><td>$\log 7$</td><td>$0.8451$</td><td>$1.9459$</td></tr>
+        <tr><td>$\log e$</td><td>$0.4343$</td><td>$1$</td></tr>
+    </table>
+
+    <div class="hw-subtitle">1.5 Log Inequalities</div>
+    <div class="formula-box red-box">
+        If $a > 1$: $\log_a x > \log_a y \iff x > y$ <span class="green">&nbsp;(same direction)</span><br>
+        If $0 < a < 1$: $\log_a x > \log_a y \iff x < y$ <span class="red">&nbsp;(flips!)</span>
+    </div>
+
+    <div class="mistake-box">
+        <div class="mistake-title">⚠️ Common Mistakes in GATE</div>
+        <ul class="arrow-list">
+            <li>$\log(A+B) \neq \log A + \log B$ <span class="red-bold">← WRONG!</span></li>
+            <li>$\log(A-B) \neq \log A - \log B$ <span class="red-bold">← WRONG!</span></li>
+            <li>$\frac{\log A}{\log B} \neq \log\frac{A}{B}$ <span class="red-bold">← WRONG!</span></li>
+            <li>$\log_a(0)$ is <span class="red-bold">UNDEFINED</span>. $\log_a(\text{negative})$ is <span class="red-bold">UNDEFINED</span> in reals.</li>
+        </ul>
+    </div>
+
+    <div class="hw-subtitle">1.6 Logarithmic Series</div>
+    <div class="formula-box">
+        $\ln(1+x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{x^4}{4} + \cdots$ &nbsp;&nbsp; for $|x| \leq 1, x \neq -1$
+    </div>
+    <div class="formula-box">
+        $\ln(1-x) = -x - \frac{x^2}{2} - \frac{x^3}{3} - \cdots$ &nbsp;&nbsp; for $|x| < 1$
+    </div>
+
+    <div class="gate-box">
+        <div class="gate-title">📝 GATE Pattern</div>
+        Questions on log often appear in <span class="hl-yellow">calculus (limits)</span> and <span class="hl-yellow">transform theory</span>. Know the series expansion — useful for evaluating limits!
+    </div>
+
+    <div class="page-num">— Page 2 —</div>
+</div>
+
+<!-- Page 3: Exponential Functions -->
+<div class="notebook-page">
+    <div class="hw-title">Chapter 2: Exponential Functions 📝</div>
+
+    <div class="hw-subtitle">2.1 The Number $e$</div>
+    <div class="formula-box star-box">
+        $e = \lim_{n\to\infty}\left(1 + \frac{1}{n}\right)^n = 2.71828...$
+    </div>
+
+    <div class="hw-subtitle">2.2 Exponential Series</div>
+    <div class="formula-box">
+        $e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots = \sum_{n=0}^{\infty}\frac{x^n}{n!}$
+    </div>
+
+    <div class="shortcut-box">
+        <div class="shortcut-title">⭐ Quick Values</div>
+        $e^0 = 1$ &nbsp;|&nbsp; $e^1 = 2.718$ &nbsp;|&nbsp; $e^{-1} = 0.368$ &nbsp;|&nbsp; $e^2 = 7.389$
+    </div>
+
+    <div class="hw-subtitle">2.3 Properties</div>
+    <div class="two-col">
+        <div class="formula-box">$e^{a+b} = e^a \cdot e^b$</div>
+        <div class="formula-box">$e^{a-b} = \frac{e^a}{e^b}$</div>
+    </div>
+    <div class="two-col">
+        <div class="formula-box">$(e^a)^n = e^{na}$</div>
+        <div class="formula-box">$e^{j\theta} = \cos\theta + j\sin\theta$</div>
+    </div>
+
+    <div class="formula-box red-box">
+        <div class="formula-label">🟥 Euler's Formula (Most Important!)</div>
+        $e^{j\theta} = \cos\theta + j\sin\theta$<br><br>
+        $\cos\theta = \frac{e^{j\theta} + e^{-j\theta}}{2}$ &nbsp;&nbsp;&nbsp; $\sin\theta = \frac{e^{j\theta} - e^{-j\theta}}{2j}$
+    </div>
+
+    <div class="hw-subtitle">2.4 Hyperbolic Functions</div>
+    <div class="two-col">
+        <div class="formula-box">$\sinh x = \frac{e^x - e^{-x}}{2}$</div>
+        <div class="formula-box">$\cosh x = \frac{e^x + e^{-x}}{2}$</div>
+    </div>
+    <div class="formula-box">
+        $\cosh^2 x - \sinh^2 x = 1$ <span class="red">&nbsp;← Note: MINUS (unlike trig!)</span>
+    </div>
+
+    <div class="trick-box">
+        <div class="trick-title">🧠 Memory Trick — Euler</div>
+        "<span class="red-bold">e^(iπ) + 1 = 0</span>" — the most beautiful equation!<br>
+        It connects: $e$ (exponential), $i$ (imaginary), $\pi$ (geometry), $1$ (unity), $0$ (nothing)
+    </div>
+
+    <div class="hw-subtitle">2.5 Derivatives & Integrals</div>
+    <div class="two-col">
+        <div class="formula-box">$\frac{d}{dx}e^x = e^x$</div>
+        <div class="formula-box">$\int e^x\,dx = e^x + C$</div>
+    </div>
+    <div class="two-col">
+        <div class="formula-box">$\frac{d}{dx}a^x = a^x \ln a$</div>
+        <div class="formula-box">$\int a^x\,dx = \frac{a^x}{\ln a} + C$</div>
+    </div>
+    <div class="two-col">
+        <div class="formula-box">$\frac{d}{dx}\ln x = \frac{1}{x}$</div>
+        <div class="formula-box">$\int \frac{1}{x}\,dx = \ln|x| + C$</div>
+    </div>
+
+    <div class="page-num">— Page 3 —</div>
+</div>
+
+<!-- Page 4: Summary of Vol 1 -->
+<div class="notebook-page">
+    <div class="summary-page">
+        <h3>📋 One-Page Summary — Logarithms & Exponentials</h3>
+        <ul class="summary-list">
+            <li>$\log_a(MN) = \log M + \log N$, $\log(M/N) = \log M - \log N$</li>
+            <li>$\log_a M^n = n\log_a M$ — power comes down</li>
+            <li>Change of base: $\log_a N = \frac{\ln N}{\ln a}$</li>
+            <li>$\log_a b \times \log_b a = 1$ (reciprocal!)</li>
+            <li>$\ln(1+x) = x - x^2/2 + x^3/3 - \cdots$</li>
+            <li>$e = 2.71828$, $e^{j\theta} = \cos\theta + j\sin\theta$</li>
+            <li>$\cosh^2x - \sinh^2x = 1$</li>
+            <li>$d/dx(e^x) = e^x$, $d/dx(\ln x) = 1/x$</li>
+            <li class="red-bold">⚠ $\log(A+B) \neq \log A + \log B$!!!</li>
+            <li>$\ln 2 = 0.693$, $\log_{10} 2 = 0.301$</li>
+        </ul>
+    </div>
+    <div class="page-num">— Page 4 —</div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- VOLUME 2: TRIGONOMETRY -->
+<!-- ============================================================ -->
+<div class="notebook-page" id="vol2">
+    <div class="volume-header">
+        <div class="volume-label">Volume 2</div>
+        <div class="volume-title">📒 Trigonometric Identities & Inverse Trig</div>
+        <div class="volume-pages">Pages 5 – 12</div>
+    </div>
+</div>
+
+<!-- Page 5: Basic Trig -->
+<div class="notebook-page">
+    <div class="hw-title">Chapter 3: Trigonometry 📐</div>
+
+    <div class="hw-subtitle">3.1 Fundamental Ratios</div>
+
+    <div class="formula-box red-box">
+        <div class="formula-label">🟥 Pythagorean Identities</div>
+        $\sin^2\theta + \cos^2\theta = 1$<br>
+        $1 + \tan^2\theta = \sec^2\theta$<br>
+        $1 + \cot^2\theta = \csc^2\theta$
+    </div>
+
+    <div class="trick-box">
+        <div class="trick-title">🧠 Memory: "Some People Have Curly Brown Hair Through Proper Brushing"</div>
+        <strong>S</strong>in = <strong>P</strong>erpendicular/<strong>H</strong>ypotenuse &nbsp;|&nbsp;
+        <strong>C</strong>os = <strong>B</strong>ase/<strong>H</strong>ypotenuse &nbsp;|&nbsp;
+        <strong>T</strong>an = <strong>P</strong>erpendicular/<strong>B</strong>ase
+    </div>
+
+    <div class="hw-subtitle">3.2 Compound Angle Formulas</div>
+    <div class="formula-box">
+        $\sin(A \pm B) = \sin A\cos B \pm \cos A\sin B$
+    </div>
+    <div class="formula-box">
+        $\cos(A \pm B) = \cos A\cos B \mp \sin A\sin B$
+    </div>
+    <div class="formula-box">
+        $\tan(A \pm B) = \frac{\tan A \pm \tan B}{1 \mp \tan A\tan B}$
+    </div>
+
+    <div class="shortcut-box">
+        <div class="shortcut-title">⭐ Double Angle (Most Used in GATE!)</div>
+        $\sin 2A = 2\sin A\cos A$<br>
+        $\cos 2A = \cos^2A - \sin^2A = 2\cos^2A - 1 = 1 - 2\sin^2A$<br>
+        $\tan 2A = \frac{2\tan A}{1-\tan^2A}$
+    </div>
+
+    <div class="hw-subtitle">3.3 Half Angle Formulas</div>
+    <div class="two-col">
+        <div class="formula-box">$\sin^2\frac{A}{2} = \frac{1-\cos A}{2}$</div>
+        <div class="formula-box">$\cos^2\frac{A}{2} = \frac{1+\cos A}{2}$</div>
+    </div>
+
+    <div class="page-num">— Page 5 —</div>
+</div>
+
+<!-- Page 6: Product & Sum formulas -->
+<div class="notebook-page">
+    <div class="hw-subtitle">3.4 Product → Sum (Prosthaphaeresis)</div>
+    <div class="formula-box">
+        $2\sin A\cos B = \sin(A+B) + \sin(A-B)$
+    </div>
+    <div class="formula-box">
+        $2\cos A\cos B = \cos(A-B) + \cos(A+B)$
+    </div>
+    <div class="formula-box">
+        $2\sin A\sin B = \cos(A-B) - \cos(A+B)$
+    </div>
+
+    <div class="hw-subtitle">3.5 Sum → Product</div>
+    <div class="formula-box star-box">
+        $\sin C + \sin D = 2\sin\frac{C+D}{2}\cos\frac{C-D}{2}$
+    </div>
+    <div class="formula-box">
+        $\cos C + \cos D = 2\cos\frac{C+D}{2}\cos\frac{C-D}{2}$
+    </div>
+    <div class="formula-box">
+        $\cos C - \cos D = -2\sin\frac{C+D}{2}\sin\frac{C-D}{2}$
+    </div>
+
+    <div class="hw-subtitle">3.6 Triple Angle Formulas</div>
+    <div class="formula-box">
+        $\sin 3A = 3\sin A - 4\sin^3A$<br>
+        $\cos 3A = 4\cos^3A - 3\cos A$<br>
+        $\tan 3A = \frac{3\tan A - \tan^3A}{1 - 3\tan^2A}$
+    </div>
+
+    <div class="hw-subtitle">3.7 Important Values</div>
+    <table class="hw-table">
+        <tr><th>$\theta$</th><th>$0°$</th><th>$30°$</th><th>$45°$</th><th>$60°$</th><th>$90°$</th></tr>
+        <tr><td>$\sin\theta$</td><td>$0$</td><td>$\frac{1}{2}$</td><td>$\frac{1}{\sqrt{2}}$</td><td>$\frac{\sqrt{3}}{2}$</td><td>$1$</td></tr>
+        <tr><td>$\cos\theta$</td><td>$1$</td><td>$\frac{\sqrt{3}}{2}$</td><td>$\frac{1}{\sqrt{2}}$</td><td>$\frac{1}{2}$</td><td>$0$</td></tr>
+        <tr><td>$\tan\theta$</td><td>$0$</td><td>$\frac{1}{\sqrt{3}}$</td><td>$1$</td><td>$\sqrt{3}$</td><td>$\infty$</td></tr>
+    </table>
+
+    <div class="trick-box">
+        <div class="trick-title">🧠 Finger Trick for sin values</div>
+        Hold up 5 fingers. For $\sin 0°, 30°, 45°, 60°, 90°$:<br>
+        Count fingers: <span class="red-bold">0, 1, 2, 3, 4</span> → Take $\sqrt{\text{count}}/2$<br>
+        $\sin 0° = \sqrt{0}/2 = 0$, $\sin 30° = \sqrt{1}/2 = 1/2$, etc.
+    </div>
+
+    <div class="page-num">— Page 6 —</div>
+</div>
+
+<!-- Page 7: Inverse Trig -->
+<div class="notebook-page">
+    <div class="hw-title">Chapter 4: Inverse Trigonometry 📐</div>
+
+    <div class="hw-subtitle">4.1 Principal Value Ranges</div>
+    <table class="hw-table">
+        <tr><th>Function</th><th>Domain</th><th>Range (Principal)</th></tr>
+        <tr><td>$\sin^{-1}x$</td><td>$[-1, 1]$</td><td>$[-\pi/2, \pi/2]$</td></tr>
+        <tr><td>$\cos^{-1}x$</td><td>$[-1, 1]$</td><td>$[0, \pi]$</td></tr>
+        <tr><td>$\tan^{-1}x$</td><td>$(-\infty, \infty)$</td><td>$(-\pi/2, \pi/2)$</td></tr>
+    </table>
+
+    <div class="hw-subtitle">4.2 Key Relations</div>
+    <div class="formula-box red-box">
+        $\sin^{-1}x + \cos^{-1}x = \frac{\pi}{2}$<br><br>
+        $\tan^{-1}x + \cot^{-1}x = \frac{\pi}{2}$<br><br>
+        $\sec^{-1}x + \csc^{-1}x = \frac{\pi}{2}$
+    </div>
+
+    <div class="hw-subtitle">4.3 Addition Formulas</div>
+    <div class="formula-box star-box">
+        <div class="formula-label">⭐ Most Asked in GATE</div>
+        $\tan^{-1}a + \tan^{-1}b = \tan^{-1}\frac{a+b}{1-ab}$ &nbsp; (if $ab < 1$)
+    </div>
+    <div class="formula-box">
+        $\tan^{-1}a - \tan^{-1}b = \tan^{-1}\frac{a-b}{1+ab}$
+    </div>
+
+    <div class="hw-subtitle">4.4 Derivatives of Inverse Trig</div>
+    <div class="two-col">
+        <div class="formula-box">$\frac{d}{dx}\sin^{-1}x = \frac{1}{\sqrt{1-x^2}}$</div>
+        <div class="formula-box">$\frac{d}{dx}\cos^{-1}x = \frac{-1}{\sqrt{1-x^2}}$</div>
+    </div>
+    <div class="two-col">
+        <div class="formula-box">$\frac{d}{dx}\tan^{-1}x = \frac{1}{1+x^2}$</div>
+        <div class="formula-box">$\frac{d}{dx}\cot^{-1}x = \frac{-1}{1+x^2}$</div>
+    </div>
+
+    <div class="shortcut-box">
+        <div class="shortcut-title">⭐ GATE Shortcut</div>
+        $\frac{d}{dx}\sin^{-1}x$ and $\frac{d}{dx}\cos^{-1}x$ differ only by sign!<br>
+        Similarly $\tan^{-1}$ and $\cot^{-1}$. <span class="red-bold">Just flip the sign!</span>
+    </div>
+
+    <div class="summary-page" style="margin-top:20px">
+        <h3>📋 One-Page Summary — Trigonometry</h3>
+        <ul class="summary-list">
+            <li>$\sin^2\theta + \cos^2\theta = 1$ (always!)</li>
+            <li>$\sin 2A = 2\sin A\cos A$, $\cos 2A = \cos^2A - \sin^2A$</li>
+            <li>$e^{j\theta} = \cos\theta + j\sin\theta$ (Euler)</li>
+            <li>$\sin^{-1}x + \cos^{-1}x = \pi/2$</li>
+            <li>$\tan^{-1}a + \tan^{-1}b = \tan^{-1}\frac{a+b}{1-ab}$</li>
+            <li>$d/dx(\tan^{-1}x) = 1/(1+x^2)$</li>
+            <li>Product→Sum: $2\sin A\cos B = \sin(A+B)+\sin(A-B)$</li>
+            <li>Finger trick: $\sin\theta = \sqrt{n}/2$ where $n = 0,1,2,3,4$</li>
+        </ul>
+    </div>
+
+    <div class="page-num">— Page 7 —</div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- VOLUME 3: LIMITS & DIFFERENTIATION -->
+<!-- ============================================================ -->
+<div class="notebook-page" id="vol3">
+    <div class="volume-header">
+        <div class="volume-label">Volume 3</div>
+        <div class="volume-title">📒 Limits & Differentiation</div>
+        <div class="volume-pages">Pages 13 – 22</div>
+    </div>
+</div>
+
+<!-- Page 8: Limits -->
+<div class="notebook-page">
+    <div class="hw-title">Chapter 5: Limits 📝</div>
+
+    <div class="hw-subtitle">5.1 Standard Limits</div>
+
+    <div class="formula-box red-box">
+        <div class="formula-label">🟥 The Big 7 Standard Limits</div>
+        $\lim_{x\to 0}\frac{\sin x}{x} = 1$ &nbsp;&nbsp;&nbsp;
+        $\lim_{x\to 0}\frac{\tan x}{x} = 1$ &nbsp;&nbsp;&nbsp;
+        $\lim_{x\to 0}\frac{1-\cos x}{x^2} = \frac{1}{2}$
+    </div>
+
+    <div class="formula-box">
+        $\lim_{x\to 0}\frac{e^x - 1}{x} = 1$ &nbsp;&nbsp;&nbsp;
+        $\lim_{x\to 0}\frac{\ln(1+x)}{x} = 1$ &nbsp;&nbsp;&nbsp;
+        $\lim_{x\to 0}\frac{a^x - 1}{x} = \ln a$
+    </div>
+
+    <div class="formula-box star-box">
+        $\lim_{x\to 0}(1+x)^{1/x} = e$ &nbsp;&nbsp;&nbsp;
+        $\lim_{n\to\infty}\left(1+\frac{1}{n}\right)^n = e$
+    </div>
+
+    <div class="hw-subtitle">5.2 L'Hôpital's Rule</div>
+    <div class="formula-box red-box">
+        <div class="formula-label">🟥 For $\frac{0}{0}$ or $\frac{\infty}{\infty}$ forms</div>
+        $\lim_{x\to a}\frac{f(x)}{g(x)} = \lim_{x\to a}\frac{f'(x)}{g'(x)}$
+    </div>
+
+    <div class="shortcut-box">
+        <div class="shortcut-title">⭐ GATE Shortcut for $1^\infty$ form</div>
+        $\lim [f(x)]^{g(x)} = e^{\lim g(x)[f(x)-1]}$ &nbsp;when $f(x)\to 1, g(x)\to\infty$
+    </div>
+
+    <div class="hw-subtitle">5.3 Indeterminate Forms</div>
+    <p class="hw-text">7 indeterminate forms: $\frac{0}{0}$, $\frac{\infty}{\infty}$, $0\times\infty$, $\infty-\infty$, $0^0$, $1^\infty$, $\infty^0$</p>
+
+    <div class="gate-box">
+        <div class="gate-title">📝 GATE Pattern</div>
+        L'Hôpital's rule questions appear almost every year. Also asked: limits of sequences, $1^\infty$ forms, and limits involving trig/log/exp.
+    </div>
+
+    <div class="hw-subtitle">5.4 Taylor & Maclaurin Series</div>
+    <div class="formula-box">
+        <div class="formula-label">Taylor Series about $x = a$</div>
+        $f(x) = f(a) + f'(a)(x-a) + \frac{f''(a)}{2!}(x-a)^2 + \cdots$
+    </div>
+
+    <div class="formula-box star-box">
+        <div class="formula-label">⭐ Common Expansions (Maclaurin)</div>
+        $e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots$<br><br>
+        $\sin x = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \cdots$<br><br>
+        $\cos x = 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \cdots$<br><br>
+        $\ln(1+x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \cdots$<br><br>
+        $(1+x)^n = 1 + nx + \frac{n(n-1)}{2!}x^2 + \cdots$
+    </div>
+
+    <div class="page-num">— Page 8 —</div>
+</div>
+
+<!-- Page 9: Differentiation -->
+<div class="notebook-page">
+    <div class="hw-title">Chapter 6: Differentiation 📝</div>
+
+    <div class="hw-subtitle">6.1 Standard Derivatives</div>
+
+    <table class="hw-table">
+        <tr><th>$f(x)$</th><th>$f'(x)$</th><th>$f(x)$</th><th>$f'(x)$</th></tr>
+        <tr><td>$x^n$</td><td>$nx^{n-1}$</td><td>$e^x$</td><td>$e^x$</td></tr>
+        <tr><td>$\ln x$</td><td>$\frac{1}{x}$</td><td>$a^x$</td><td>$a^x\ln a$</td></tr>
+        <tr><td>$\sin x$</td><td>$\cos x$</td><td>$\cos x$</td><td>$-\sin x$</td></tr>
+        <tr><td>$\tan x$</td><td>$\sec^2 x$</td><td>$\cot x$</td><td>$-\csc^2 x$</td></tr>
+        <tr><td>$\sec x$</td><td>$\sec x\tan x$</td><td>$\csc x$</td><td>$-\csc x\cot x$</td></tr>
+    </table>
+
+    <div class="trick-box">
+        <div class="trick-title">🧠 Memory Trick — "co" functions have negative derivatives!</div>
+        $\cos x \to -\sin x$ (negative)<br>
+        $\cot x \to -\csc^2x$ (negative)<br>
+        $\csc x \to -\csc x\cot x$ (negative)<br>
+        <span class="red-bold">All "co-" derivatives are negative!</span>
+    </div>
+
+    <div class="hw-subtitle">6.2 Rules of Differentiation</div>
+    <div class="formula-box">
+        <div class="formula-label">Product Rule</div>
+        $(uv)' = u'v + uv'$
+    </div>
+    <div class="formula-box">
+        <div class="formula-label">Quotient Rule</div>
+        $\left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2}$
+    </div>
+    <div class="formula-box red-box">
+        <div class="formula-label">Chain Rule (Most Important!)</div>
+        $\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx}$
+    </div>
+
+    <div class="hw-subtitle">6.3 Leibniz's Formula (nth derivative)</div>
+    <div class="formula-box star-box">
+        $(uv)^{(n)} = \sum_{r=0}^{n}\binom{n}{r}u^{(n-r)}v^{(r)}$
+    </div>
+
+    <div class="hw-subtitle">6.4 Partial Derivatives</div>
+    <div class="formula-box">
+        $f_x = \frac{\partial f}{\partial x}$ (treat $y$ as constant)<br><br>
+        $f_{xy} = \frac{\partial^2 f}{\partial y \partial x}$ &nbsp;&nbsp; Note: $f_{xy} = f_{yx}$ (if continuous)
+    </div>
+
+    <div class="page-num">— Page 9 —</div>
+</div>
+
+<!-- Page 10: More Differentiation -->
+<div class="notebook-page">
+    <div class="hw-subtitle">6.5 Maxima & Minima</div>
+
+    <div class="formula-box red-box">
+        <div class="formula-label">🟥 Single Variable</div>
+        $f'(x) = 0$ → critical point<br>
+        $f''(x) > 0$ → <span class="green">Minimum</span> &nbsp;|&nbsp; $f''(x) < 0$ → <span class="red">Maximum</span>
+    </div>
+
+    <div class="formula-box star-box">
+        <div class="formula-label">⭐ Two Variables (GATE Favorite!)</div>
+        $f_x = 0, f_y = 0$ → critical point<br><br>
+        $D = f_{xx}\cdot f_{yy} - (f_{xy})^2$<br><br>
+        $D > 0, f_{xx} > 0$ → <span class="green">Minimum</span><br>
+        $D > 0, f_{xx} < 0$ → <span class="red">Maximum</span><br>
+        $D < 0$ → <span class="orange">Saddle Point</span><br>
+        $D = 0$ → Inconclusive
+    </div>
+
+    <div class="hw-subtitle">6.6 Mean Value Theorems</div>
+
+    <div class="formula-box">
+        <div class="formula-label">Rolle's Theorem</div>
+        If $f(a) = f(b)$, then $\exists c \in (a,b)$ such that $f'(c) = 0$
+    </div>
+
+    <div class="formula-box">
+        <div class="formula-label">Lagrange's MVT</div>
+        $f'(c) = \frac{f(b)-f(a)}{b-a}$ for some $c \in (a,b)$
+    </div>
+
+    <div class="hw-subtitle">6.7 Jacobian</div>
+    <div class="formula-box">
+        $J = \frac{\partial(x,y)}{\partial(u,v)} = \begin{vmatrix} \frac{\partial x}{\partial u} & \frac{\partial x}{\partial v} \\ \frac{\partial y}{\partial u} & \frac{\partial y}{\partial v} \end{vmatrix}$
+    </div>
+
+    <div class="shortcut-box">
+        <div class="shortcut-title">⭐ Polar Coordinates Jacobian</div>
+        Cartesian → Polar: $J = r$<br>
+        Cartesian → Cylindrical: $J = r$<br>
+        Cartesian → Spherical: $J = r^2\sin\theta$
+    </div>
+
+    <div class="summary-page" style="margin-top:20px">
+        <h3>📋 One-Page Summary — Limits & Differentiation</h3>
+        <ul class="summary-list">
+            <li>$\lim_{x\to 0}\frac{\sin x}{x} = 1$, $\lim_{x\to 0}\frac{e^x-1}{x} = 1$</li>
+            <li>L'Hôpital: for $0/0$ or $\infty/\infty$, differentiate top & bottom</li>
+            <li>$1^\infty$ form: $e^{\lim g(x)[f(x)-1]}$</li>
+            <li>Chain rule: $dy/dx = (dy/du)\cdot(du/dx)$</li>
+            <li>co-functions have negative derivatives</li>
+            <li>Max/Min: $D = f_{xx}f_{yy} - f_{xy}^2$</li>
+            <li>Rolle: $f(a)=f(b) \Rightarrow f'(c)=0$</li>
+            <li>Polar Jacobian = $r$, Spherical = $r^2\sin\theta$</li>
+        </ul>
+    </div>
+
+    <div class="page-num">— Page 10 —</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- VOLUME 4: INTEGRATION & MATRICES -->
+<!-- ============================================================ -->
+<div class="notebook-page" id="vol4">
+    <div class="volume-header">
+        <div class="volume-label">Volume 4</div>
+        <div class="volume-title">📒 Integration & Matrices</div>
+        <div class="volume-pages">Pages 23 – 34</div>
+    </div>
+</div>
+
+<!-- Page 11: Integration -->
+<div class="notebook-page">
+    <div class="hw-title">Chapter 7: Integration 📝</div>
+
+    <div class="hw-subtitle">7.1 Standard Integrals</div>
+
+    <table class="hw-table">
+        <tr><th>$\int f(x)\,dx$</th><th>Result</th></tr>
+        <tr><td>$\int x^n\,dx$</td><td>$\frac{x^{n+1}}{n+1} + C$ &nbsp;($n \neq -1$)</td></tr>
+        <tr><td>$\int \frac{1}{x}\,dx$</td><td>$\ln|x| + C$</td></tr>
+        <tr><td>$\int e^x\,dx$</td><td>$e^x + C$</td></tr>
+        <tr><td>$\int \sin x\,dx$</td><td>$-\cos x + C$</td></tr>
+        <tr><td>$\int \cos x\,dx$</td><td>$\sin x + C$</td></tr>
+        <tr><td>$\int \sec^2 x\,dx$</td><td>$\tan x + C$</td></tr>
+        <tr><td>$\int \frac{1}{1+x^2}\,dx$</td><td>$\tan^{-1}x + C$</td></tr>
+        <tr><td>$\int \frac{1}{\sqrt{1-x^2}}\,dx$</td><td>$\sin^{-1}x + C$</td></tr>
+    </table>
+
+    <div class="hw-subtitle">7.2 Integration Techniques</div>
+
+    <div class="formula-box red-box">
+        <div class="formula-label">🟥 Integration by Parts (ILATE Rule)</div>
+        $\int u\,dv = uv - \int v\,du$<br><br>
+        Priority: <span class="red-bold">I</span>nverse trig → <span class="red-bold">L</span>og → <span class="red-bold">A</span>lgebraic → <span class="red-bold">T</span>rig → <span class="red-bold">E</span>xponential
+    </div>
+
+    <div class="trick-box">
+        <div class="trick-title">🧠 ILATE Memory Trick</div>
+        "<span class="red-bold">I</span> <span class="red-bold">L</span>ove <span class="red-bold">A</span>ll <span class="red-bold">T</span>rig <span class="red-bold">E</span>xams"<br>
+        The one that comes first = $u$ (the one you differentiate)
+    </div>
+
+    <div class="formula-box star-box">
+        <div class="formula-label">⭐ Special Form</div>
+        $\int e^x[f(x) + f'(x)]\,dx = e^x f(x) + C$ <span class="red">&nbsp;← Super useful in GATE!</span>
+    </div>
+
+    <div class="page-num">— Page 11 —</div>
+</div>
+
+<!-- Page 12: Definite Integrals -->
+<div class="notebook-page">
+    <div class="hw-subtitle">7.3 Definite Integral Properties</div>
+
+    <div class="formula-box">
+        $\int_a^b f(x)\,dx = -\int_b^a f(x)\,dx$
+    </div>
+    <div class="formula-box">
+        $\int_a^b f(x)\,dx = \int_a^c f(x)\,dx + \int_c^b f(x)\,dx$
+    </div>
+
+    <div class="formula-box red-box">
+        <div class="formula-label">🟥 King's Property (GATE Shortcut!)</div>
+        $\int_a^b f(x)\,dx = \int_a^b f(a+b-x)\,dx$
+    </div>
+
+    <div class="formula-box star-box">
+        <div class="formula-label">⭐ Symmetry Properties (0 to a)</div>
+        $\int_0^{2a} f(x)\,dx = \begin{cases} 2\int_0^a f(x)\,dx & \text{if } f(2a-x) = f(x) \\ 0 & \text{if } f(2a-x) = -f(x) \end{cases}$
+    </div>
+
+    <div class="formula-box">
+        $\int_{-a}^{a} f(x)\,dx = \begin{cases} 2\int_0^a f(x)\,dx & \text{if } f(-x) = f(x) \text{ (even)} \\ 0 & \text{if } f(-x) = -f(x) \text{ (odd)} \end{cases}$
+    </div>
+
+    <div class="hw-subtitle">7.4 Walli's Formula</div>
+    <div class="formula-box star-box">
+        <div class="formula-label">⭐ GATE Shortcut</div>
+        $\int_0^{\pi/2}\sin^n x\,dx = \int_0^{\pi/2}\cos^n x\,dx$<br><br>
+        For even $n$: $\frac{(n-1)!!}{n!!}\cdot\frac{\pi}{2}$ &nbsp;&nbsp; For odd $n$: $\frac{(n-1)!!}{n!!}$
+    </div>
+
+    <div class="hw-subtitle">7.5 Gamma & Beta Functions</div>
+    <div class="formula-box red-box">
+        $\Gamma(n) = \int_0^\infty x^{n-1}e^{-x}\,dx = (n-1)!$ &nbsp;(for integer $n$)
+    </div>
+    <div class="formula-box">
+        $\Gamma(1/2) = \sqrt{\pi}$ <span class="red">&nbsp;← Remember this!</span><br><br>
+        $B(m,n) = \frac{\Gamma(m)\Gamma(n)}{\Gamma(m+n)} = \int_0^1 x^{m-1}(1-x)^{n-1}\,dx$
+    </div>
+
+    <div class="shortcut-box">
+        <div class="shortcut-title">⭐ Gaussian Integral (Very Important!)</div>
+        $\int_0^\infty e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}$ &nbsp;&nbsp;&nbsp; $\int_{-\infty}^{\infty} e^{-x^2}\,dx = \sqrt{\pi}$
+    </div>
+
+    <div class="page-num">— Page 12 —</div>
+</div>
+
+<!-- Page 13: Multiple Integrals & Matrices -->
+<div class="notebook-page">
+    <div class="hw-subtitle">7.6 Multiple Integrals</div>
+    <div class="formula-box">
+        <div class="formula-label">Area</div>
+        $A = \iint_R dA$ &nbsp;&nbsp; In polar: $A = \iint r\,dr\,d\theta$
+    </div>
+    <div class="formula-box">
+        <div class="formula-label">Volume</div>
+        $V = \iiint dV$ &nbsp;&nbsp; Cylindrical: $dV = r\,dr\,d\theta\,dz$ &nbsp;&nbsp; Spherical: $dV = r^2\sin\theta\,dr\,d\theta\,d\phi$
+    </div>
+
+    <hr class="hw-divider-thick">
+
+    <div class="hw-title" style="margin-top:20px">Chapter 8: Matrices & Determinants 📝</div>
+
+    <div class="hw-subtitle">8.1 Determinant Properties</div>
+    <ul class="arrow-list">
+        <li>$\det(AB) = \det A \cdot \det B$</li>
+        <li>$\det(kA) = k^n \det A$ (for $n\times n$ matrix)</li>
+        <li>$\det(A^T) = \det A$</li>
+        <li>$\det(A^{-1}) = \frac{1}{\det A}$</li>
+        <li>If any row/column is all zeros → $\det = 0$</li>
+        <li>If two rows are identical → $\det = 0$</li>
+    </ul>
+
+    <div class="hw-subtitle">8.2 Eigenvalues & Eigenvectors</div>
+    <div class="formula-box red-box">
+        <div class="formula-label">🟥 Characteristic Equation</div>
+        $|A - \lambda I| = 0$
+    </div>
+
+    <div class="formula-box star-box">
+        <div class="formula-label">⭐ Properties (GATE Shortcuts!)</div>
+        $\sum \lambda_i = \text{trace}(A)$ &nbsp;&nbsp;&nbsp; $\prod \lambda_i = \det(A)$
+    </div>
+
+    <div class="shortcut-box">
+        <div class="shortcut-title">⭐ Eigenvalue Shortcuts</div>
+        If $\lambda$ is eigenvalue of $A$, then:<br>
+        • $kA$ has eigenvalue $k\lambda$<br>
+        • $A^n$ has eigenvalue $\lambda^n$<br>
+        • $A^{-1}$ has eigenvalue $1/\lambda$<br>
+        • $A + kI$ has eigenvalue $\lambda + k$
+    </div>
+
+    <div class="page-num">— Page 13 —</div>
+</div>
+
+<!-- Page 14: More Matrices -->
+<div class="notebook-page">
+    <div class="hw-subtitle">8.3 Cayley-Hamilton Theorem</div>
+    <div class="formula-box red-box">
+        <div class="formula-label">🟥 Every matrix satisfies its own characteristic equation!</div>
+        If $\lambda^2 - 5\lambda + 6 = 0$ is the char. eq., then $A^2 - 5A + 6I = 0$<br>
+        <span class="red">→ Used to find $A^{-1}$, $A^n$, etc.</span>
+    </div>
+
+    <div class="hw-subtitle">8.4 System of Linear Equations: $Ax = b$</div>
+    <table class="hw-table">
+        <tr><th>Condition</th><th>Result</th></tr>
+        <tr><td>$\text{rank}(A) = \text{rank}([A|b]) = n$</td><td><span class="green">Unique solution</span></td></tr>
+        <tr><td>$\text{rank}(A) = \text{rank}([A|b]) < n$</td><td><span class="orange">Infinite solutions</span></td></tr>
+        <tr><td>$\text{rank}(A) \neq \text{rank}([A|b])$</td><td><span class="red">No solution</span></td></tr>
+    </table>
+
+    <div class="formula-box">
+        <div class="formula-label">Rank-Nullity Theorem</div>
+        $\text{rank}(A) + \text{nullity}(A) = n$ (number of columns)
+    </div>
+
+    <div class="hw-subtitle">8.5 Special Matrices</div>
+    <table class="hw-table">
+        <tr><th>Type</th><th>Property</th><th>Eigenvalues</th></tr>
+        <tr><td>Symmetric ($A^T = A$)</td><td>Real eigenvalues</td><td>Real</td></tr>
+        <tr><td>Skew-Symmetric ($A^T = -A$)</td><td>Diagonal = 0</td><td>Purely imaginary or 0</td></tr>
+        <tr><td>Orthogonal ($A^T = A^{-1}$)</td><td>$\det = \pm 1$</td><td>$|\lambda| = 1$</td></tr>
+        <tr><td>Idempotent ($A^2 = A$)</td><td>—</td><td>0 or 1 only</td></tr>
+        <tr><td>Nilpotent ($A^k = 0$)</td><td>—</td><td>All zeros</td></tr>
+    </table>
+
+    <div class="summary-page" style="margin-top:20px">
+        <h3>📋 One-Page Summary — Integration & Matrices</h3>
+        <ul class="summary-list">
+            <li>ILATE rule: I > L > A > T > E</li>
+            <li>$\int e^x[f(x)+f'(x)]dx = e^xf(x)+C$</li>
+            <li>King's property: $\int_a^b f(x)dx = \int_a^b f(a+b-x)dx$</li>
+            <li>Even function $[-a,a]$: double the $[0,a]$ integral</li>
+            <li>Odd function $[-a,a]$: integral = 0</li>
+            <li>$\Gamma(1/2) = \sqrt{\pi}$, $\Gamma(n) = (n-1)!$</li>
+            <li>$\sum\lambda_i = \text{trace}$, $\prod\lambda_i = \det$</li>
+            <li>Cayley-Hamilton: matrix satisfies its own char. eq.</li>
+            <li>rank + nullity = $n$</li>
+            <li>Symmetric → real eigenvalues, Orthogonal → $|\lambda|=1$</li>
+        </ul>
+    </div>
+
+    <div class="page-num">— Page 14 —</div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- VOLUME 5: COMPLEX NUMBERS, DIFF EQ, PROB, VECTORS -->
+<!-- ============================================================ -->
+<div class="notebook-page" id="vol5">
+    <div class="volume-header">
+        <div class="volume-label">Volume 5</div>
+        <div class="volume-title">📒 Complex Numbers, Diff. Equations, Probability & Vector Calculus</div>
+        <div class="volume-pages">Pages 35 – 55</div>
+    </div>
+</div>
+
+<!-- Page 15: Complex Numbers -->
+<div class="notebook-page">
+    <div class="hw-title">Chapter 9: Complex Numbers 📝</div>
+
+    <div class="hw-subtitle">9.1 Basics</div>
+    <div class="formula-box">
+        $z = x + jy = r(\cos\theta + j\sin\theta) = re^{j\theta}$<br><br>
+        $|z| = r = \sqrt{x^2+y^2}$ &nbsp;&nbsp;&nbsp; $\arg(z) = \theta = \tan^{-1}(y/x)$
+    </div>
+
+    <div class="hw-subtitle">9.2 Operations</div>
+    <div class="two-col">
+        <div class="formula-box">$z_1z_2 = r_1r_2\,e^{j(\theta_1+\theta_2)}$</div>
+        <div class="formula-box">$\frac{z_1}{z_2} = \frac{r_1}{r_2}\,e^{j(\theta_1-\theta_2)}$</div>
+    </div>
+
+    <div class="hw-subtitle">9.3 Analytic Functions</div>
+    <div class="formula-box red-box">
+        <div class="formula-label">🟥 Cauchy-Riemann Equations</div>
+        $\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y}$ &nbsp;&nbsp;&nbsp; $\frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x}$
+    </div>
+    <p class="hw-text">If C-R equations are satisfied AND partials are continuous → $f(z)$ is <span class="hl-yellow">analytic</span></p>
+
+    <div class="shortcut-box">
+        <div class="shortcut-title">⭐ Milne-Thomson Method</div>
+        To find $f(z)$ from $u(x,y)$:<br>
+        Replace $x \to z$ and $y \to 0$ in $u_x - ju_y$ and integrate w.r.t. $z$
+    </div>
+
+    <div class="hw-subtitle">9.4 Complex Integration</div>
+    <div class="formula-box star-box">
+        <div class="formula-label">⭐ Cauchy's Integral Formula</div>
+        $f(a) = \frac{1}{2\pi j}\oint_C \frac{f(z)}{z-a}\,dz$
+    </div>
+
+    <div class="formula-box red-box">
+        <div class="formula-label">🟥 Residue Theorem (GATE Favorite!)</div>
+        $\oint_C f(z)\,dz = 2\pi j \sum \text{Res}(z_k)$<br><br>
+        Simple pole at $z_0$: $\text{Res} = \lim_{z\to z_0}(z-z_0)f(z)$<br><br>
+        Pole of order $n$: $\text{Res} = \frac{1}{(n-1)!}\lim_{z\to z_0}\frac{d^{n-1}}{dz^{n-1}}[(z-z_0)^n f(z)]$
+    </div>
+
+    <div class="gate-box">
+        <div class="gate-title">📝 GATE Pattern</div>
+        Residue theorem questions appear every year! Steps: (1) Find poles inside contour (2) Calculate residues (3) Multiply by $2\pi j$.
+    </div>
+
+    <div class="page-num">— Page 15 —</div>
+</div>
+
+<!-- Page 16: Differential Equations -->
+<div class="notebook-page">
+    <div class="hw-title">Chapter 10: Differential Equations 📝</div>
+
+    <div class="hw-subtitle">10.1 First Order ODEs</div>
+
+    <div class="formula-box">
+        <div class="formula-label">Variable Separable</div>
+        $\frac{dy}{dx} = f(x)g(y)$ → $\frac{dy}{g(y)} = f(x)\,dx$ → Integrate both sides
+    </div>
+
+    <div class="formula-box red-box">
+        <div class="formula-label">🟥 Linear First Order (Most Important!)</div>
+        $\frac{dy}{dx} + P(x)y = Q(x)$<br><br>
+        Integrating Factor: $\text{IF} = e^{\int P\,dx}$<br><br>
+        Solution: $y \cdot \text{IF} = \int Q \cdot \text{IF}\,dx + C$
+    </div>
+
+    <div class="formula-box">
+        <div class="formula-label">Exact Equation</div>
+        $M\,dx + N\,dy = 0$ is exact if $\frac{\partial M}{\partial y} = \frac{\partial N}{\partial x}$
+    </div>
+
+    <div class="hw-subtitle">10.2 Higher Order Linear ODE</div>
+    <div class="formula-box">
+        $a_n y^{(n)} + a_{n-1}y^{(n-1)} + \cdots + a_1y' + a_0y = f(x)$
+    </div>
+
+    <div class="formula-box star-box">
+        <div class="formula-label">⭐ Complementary Function (CF) — Auxiliary Equation</div>
+        $am^2 + bm + c = 0$<br><br>
+        <span class="red-bold">Distinct real roots</span> $m_1, m_2$: $y_c = c_1e^{m_1x} + c_2e^{m_2x}$<br><br>
+        <span class="red-bold">Repeated roots</span> $m_1 = m_2 = m$: $y_c = (c_1 + c_2x)e^{mx}$<br><br>
+        <span class="red-bold">Complex roots</span> $\alpha \pm j\beta$: $y_c = e^{\alpha x}(c_1\cos\beta x + c_2\sin\beta x)$
+    </div>
+
+    <div class="hw-subtitle">10.3 Particular Integral (PI)</div>
+    <table class="hw-table">
+        <tr><th>$f(x)$</th><th>PI = $\frac{1}{F(D)}f(x)$</th></tr>
+        <tr><td>$e^{ax}$</td><td>$\frac{1}{F(a)}e^{ax}$ (if $F(a)\neq 0$)</td></tr>
+        <tr><td>$\sin ax$ or $\cos ax$</td><td>Replace $D^2 \to -a^2$</td></tr>
+        <tr><td>$x^n$</td><td>Expand $\frac{1}{F(D)}$ as series, apply to $x^n$</td></tr>
+        <tr><td>$e^{ax}V(x)$</td><td>$e^{ax}\frac{1}{F(D+a)}V(x)$</td></tr>
+    </table>
+
+    <div class="shortcut-box">
+        <div class="shortcut-title">⭐ Failure Case</div>
+        If $F(a) = 0$ for $e^{ax}$, multiply by $x$ and differentiate denominator:<br>
+        PI = $\frac{x}{F'(a)}e^{ax}$ &nbsp;(still 0? → $\frac{x^2}{F''(a)}e^{ax}$)
+    </div>
+
+    <div class="page-num">— Page 16 —</div>
+</div>
+
+<!-- Page 17: Probability -->
+<div class="notebook-page">
+    <div class="hw-title">Chapter 11: Probability & Statistics 📝</div>
+
+    <div class="hw-subtitle">11.1 Basic Probability</div>
+    <div class="formula-box">
+        $P(A \cup B) = P(A) + P(B) - P(A \cap B)$
+    </div>
+    <div class="formula-box">
+        $P(A|B) = \frac{P(A \cap B)}{P(B)}$ &nbsp;&nbsp;&nbsp; Independent: $P(A \cap B) = P(A)\cdot P(B)$
+    </div>
+
+    <div class="formula-box red-box">
+        <div class="formula-label">🟥 Bayes' Theorem</div>
+        $P(A_i|B) = \frac{P(B|A_i)\cdot P(A_i)}{\sum_j P(B|A_j)\cdot P(A_j)}$
+    </div>
+
+    <div class="hw-subtitle">11.2 Distributions (The Big 5)</div>
+
+    <table class="hw-table">
+        <tr><th>Distribution</th><th>Mean</th><th>Variance</th><th>PMF / PDF</th></tr>
+        <tr><td><span class="red-bold">Binomial</span></td><td>$np$</td><td>$npq$</td><td>$\binom{n}{k}p^k q^{n-k}$</td></tr>
+        <tr><td><span class="red-bold">Poisson</span></td><td>$\lambda$</td><td>$\lambda$</td><td>$\frac{e^{-\lambda}\lambda^k}{k!}$</td></tr>
+        <tr><td><span class="red-bold">Uniform $[a,b]$</span></td><td>$\frac{a+b}{2}$</td><td>$\frac{(b-a)^2}{12}$</td><td>$\frac{1}{b-a}$</td></tr>
+        <tr><td><span class="red-bold">Exponential</span></td><td>$\frac{1}{\lambda}$</td><td>$\frac{1}{\lambda^2}$</td><td>$\lambda e^{-\lambda x}$</td></tr>
+        <tr><td><span class="red-bold">Gaussian</span></td><td>$\mu$</td><td>$\sigma^2$</td><td>$\frac{1}{\sigma\sqrt{2\pi}}e^{-\frac{(x-\mu)^2}{2\sigma^2}}$</td></tr>
+    </table>
+
+    <div class="trick-box">
+        <div class="trick-title">🧠 Memory Tricks</div>
+        <span class="red-bold">Poisson:</span> Mean = Variance = $\lambda$ (they're EQUAL!)<br>
+        <span class="red-bold">Exponential:</span> Memoryless! $P(X > s+t | X > s) = P(X > t)$<br>
+        <span class="red-bold">Gaussian 68-95-99.7 rule:</span> 1σ = 68%, 2σ = 95.4%, 3σ = 99.7%
+    </div>
+
+    <div class="formula-box">
+        <div class="formula-label">Variance Formula</div>
+        $\text{Var}(X) = E[X^2] - (E[X])^2$
+    </div>
+
+    <div class="mistake-box">
+        <div class="mistake-title">⚠️ Common Mistake</div>
+        $\text{Var}(aX+b) = a^2\text{Var}(X)$ — the constant $b$ DISAPPEARS!<br>
+        $E[aX+b] = aE[X]+b$ — here $b$ stays.
+    </div>
+
+    <div class="page-num">— Page 17 —</div>
+</div>
+
+<!-- Page 18: Vector Calculus -->
+<div class="notebook-page">
+    <div class="hw-title">Chapter 12: Vector Calculus 📝</div>
+
+    <div class="hw-subtitle">12.1 Gradient, Divergence, Curl</div>
+
+    <div class="formula-box red-box">
+        <div class="formula-label">🟥 The Big Three</div>
+        $\nabla f = \frac{\partial f}{\partial x}\hat{i} + \frac{\partial f}{\partial y}\hat{j} + \frac{\partial f}{\partial z}\hat{k}$ <span class="red">&nbsp;← Gradient (scalar → vector)</span><br><br>
+        $\nabla \cdot \vec{F} = \frac{\partial F_x}{\partial x} + \frac{\partial F_y}{\partial y} + \frac{\partial F_z}{\partial z}$ <span class="red">&nbsp;← Divergence (vector → scalar)</span><br><br>
+        $\nabla \times \vec{F} = \begin{vmatrix} \hat{i} & \hat{j} & \hat{k} \\ \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z} \\ F_x & F_y & F_z \end{vmatrix}$ <span class="red">&nbsp;← Curl (vector → vector)</span>
+    </div>
+
+    <div class="shortcut-box">
+        <div class="shortcut-title">⭐ Quick Checks</div>
+        $\nabla \times (\nabla f) = \vec{0}$ &nbsp;(curl of gradient = 0, always!)<br>
+        $\nabla \cdot (\nabla \times \vec{F}) = 0$ &nbsp;(div of curl = 0, always!)<br>
+        If $\nabla \times \vec{F} = 0$ → $\vec{F}$ is <span class="hl-yellow">conservative</span> (has potential function)
+    </div>
+
+    <div class="hw-subtitle">12.2 Line, Surface, Volume Integrals</div>
+
+    <div class="formula-box star-box">
+        <div class="formula-label">⭐ Green's Theorem (2D)</div>
+        $\oint_C (P\,dx + Q\,dy) = \iint_R \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dA$
+    </div>
+
+    <div class="formula-box star-box">
+        <div class="formula-label">⭐ Stokes' Theorem (Surface)</div>
+        $\oint_C \vec{F}\cdot d\vec{r} = \iint_S (\nabla\times\vec{F})\cdot d\vec{S}$
+    </div>
+
+    <div class="formula-box star-box">
+        <div class="formula-label">⭐ Divergence Theorem (Volume)</div>
+        $\oiint_S \vec{F}\cdot d\vec{S} = \iiint_V (\nabla\cdot\vec{F})\,dV$
+    </div>
+
+    <div class="trick-box">
+        <div class="trick-title">🧠 When to use which theorem?</div>
+        <span class="red-bold">Green's</span> = 2D (line integral ↔ area integral)<br>
+        <span class="red-bold">Stokes'</span> = 3D (line integral ↔ surface integral) — uses <span class="hl-yellow">Curl</span><br>
+        <span class="red-bold">Divergence</span> = 3D (surface integral ↔ volume integral) — uses <span class="hl-yellow">Div</span><br><br>
+        Mnemonic: "<span class="red-bold">G</span>reen stays <span class="red-bold">G</span>rounded (2D), <span class="red-bold">S</span>tokes <span class="red-bold">S</span>wirls (curl), <span class="red-bold">D</span>iv <span class="red-bold">D</span>ives deep (volume)"
+    </div>
+
+    <div class="hw-subtitle">12.3 Directional Derivative</div>
+    <div class="formula-box">
+        $D_{\hat{u}}f = \nabla f \cdot \hat{u} = |\nabla f|\cos\theta$<br><br>
+        Max rate of change = $|\nabla f|$ in direction of $\nabla f$
+    </div>
+
+    <div class="page-num">— Page 18 —</div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- FINAL: LAST-MINUTE REVISION PAGES -->
+<!-- ============================================================ -->
+<div class="notebook-page">
+    <div style="text-align:center;padding:20px 0;">
+        <div style="font-family:'Caveat',cursive;font-size:2.5rem;font-weight:700;color:var(--ink-red);">
+            🔥 Last-Minute Revision 🔥
+        </div>
+        <div style="font-family:'Patrick Hand',cursive;font-size:1.2rem;color:#888;margin-top:6px;">
+            The Ultimate 5-Page Cheat Sheet — Revise Everything in 30 Minutes!
+        </div>
+    </div>
+</div>
+
+<!-- LMR Page 1 -->
+<div class="notebook-page">
+    <div class="hw-title" style="color:var(--ink-red)">🔥 LMR Page 1: Logarithms, Exponentials, Trig</div>
+
+    <div class="formula-box red-box">
+        <div class="formula-label">Logarithms</div>
+        $\log(AB) = \log A + \log B$ &nbsp;|&nbsp; $\log(A/B) = \log A - \log B$ &nbsp;|&nbsp; $\log A^n = n\log A$<br>
+        Change of base: $\log_a N = \ln N / \ln a$ &nbsp;|&nbsp; $\log_a b \cdot \log_b a = 1$<br>
+        ⚠ $\log(A+B) \neq \log A + \log B$
+    </div>
+
+    <div class="formula-box red-box">
+        <div class="formula-label">Exponentials & Euler</div>
+        $e^{j\theta} = \cos\theta + j\sin\theta$ &nbsp;|&nbsp; $e = 2.71828$ &nbsp;|&nbsp; $\ln 2 = 0.693$<br>
+        $d/dx(e^x) = e^x$ &nbsp;|&nbsp; $d/dx(\ln x) = 1/x$<br>
+        $\cosh^2x - \sinh^2x = 1$
+    </div>
+
+    <div class="formula-box red-box">
+        <div class="formula-label">Trigonometry</div>
+        $\sin^2 + \cos^2 = 1$ &nbsp;|&nbsp; $\sin 2A = 2\sin A\cos A$<br>
+        $\cos 2A = 2\cos^2A - 1 = 1 - 2\sin^2A$<br>
+        $\sin^{-1}x + \cos^{-1}x = \pi/2$<br>
+        $\tan^{-1}a + \tan^{-1}b = \tan^{-1}\frac{a+b}{1-ab}$ (if $ab<1$)<br>
+        $d/dx(\tan^{-1}x) = 1/(1+x^2)$ &nbsp;|&nbsp; $d/dx(\sin^{-1}x) = 1/\sqrt{1-x^2}$
+    </div>
+
+    <div class="page-num" style="color:var(--ink-red)">— LMR Page 1 of 5 —</div>
+</div>
+
+<!-- LMR Page 2 -->
+<div class="notebook-page">
+    <div class="hw-title" style="color:var(--ink-red)">🔥 LMR Page 2: Limits & Calculus</div>
+
+    <div class="formula-box red-box">
+        <div class="formula-label">Standard Limits</div>
+        $\lim\frac{\sin x}{x}=1$ &nbsp;|&nbsp; $\lim\frac{\tan x}{x}=1$ &nbsp;|&nbsp; $\lim\frac{e^x-1}{x}=1$ &nbsp;|&nbsp; $\lim\frac{\ln(1+x)}{x}=1$<br>
+        $\lim(1+x)^{1/x} = e$ &nbsp;|&nbsp; L'Hôpital for $0/0$ and $\infty/\infty$<br>
+        $1^\infty$ form: $e^{\lim g(x)[f(x)-1]}$
+    </div>
+
+    <div class="formula-box red-box">
+        <div class="formula-label">Key Series</div>
+        $e^x = 1+x+x^2/2!+\cdots$ &nbsp;|&nbsp; $\sin x = x-x^3/3!+\cdots$ &nbsp;|&nbsp; $\cos x = 1-x^2/2!+\cdots$
+    </div>
+
+    <div class="formula-box red-box">
+        <div class="formula-label">Differentiation</div>
+        Product: $(uv)'=u'v+uv'$ &nbsp;|&nbsp; Quotient: $(u/v)'=(u'v-uv')/v^2$<br>
+        Chain: $dy/dx = (dy/du)(du/dx)$<br>
+        co-functions → negative derivatives!<br>
+        Max/Min (2 var): $D = f_{xx}f_{yy} - f_{xy}^2$
+    </div>
+
+    <div class="formula-box red-box">
+        <div class="formula-label">Integration</div>
+        ILATE: I > L > A > T > E &nbsp;|&nbsp; $\int e^x[f+f']dx = e^xf+C$<br>
+        King's: $\int_a^b f(x)dx = \int_a^b f(a+b-x)dx$<br>
+        Even $[-a,a]$: double &nbsp;|&nbsp; Odd $[-a,a]$: zero<br>
+        $\Gamma(1/2)=\sqrt\pi$ &nbsp;|&nbsp; $\Gamma(n)=(n-1)!$ &nbsp;|&nbsp; $\int_0^\infty e^{-x^2}dx = \sqrt\pi/2$
+    </div>
+
+    <div class="page-num" style="color:var(--ink-red)">— LMR Page 2 of 5 —</div>
+</div>
+
+<!-- LMR Page 3 -->
+<div class="notebook-page">
+    <div class="hw-title" style="color:var(--ink-red)">🔥 LMR Page 3: Linear Algebra</div>
+
+    <div class="formula-box red-box">
+        <div class="formula-label">Matrices</div>
+        $|A-\lambda I|=0$ → eigenvalues &nbsp;|&nbsp; $\sum\lambda = \text{tr}(A)$ &nbsp;|&nbsp; $\prod\lambda = \det(A)$<br>
+        $\det(AB) = \det A \cdot \det B$ &nbsp;|&nbsp; $\det(kA) = k^n\det A$<br>
+        Cayley-Hamilton: Matrix satisfies its own char. eq.!<br>
+        rank + nullity = $n$
+    </div>
+
+    <div class="formula-box red-box">
+        <div class="formula-label">System $Ax = b$</div>
+        rank$(A)$ = rank$[A|b]$ = $n$ → Unique<br>
+        rank$(A)$ = rank$[A|b]$ < $n$ → Infinite<br>
+        rank$(A)$ ≠ rank$[A|b]$ → No solution
+    </div>
+
+    <div class="formula-box red-box">
+        <div class="formula-label">Special Matrices</div>
+        Symmetric: real $\lambda$ &nbsp;|&nbsp; Skew-sym: imaginary $\lambda$ &nbsp;|&nbsp; Orthogonal: $|\lambda|=1$<br>
+        Idempotent ($A^2=A$): $\lambda = 0$ or $1$ &nbsp;|&nbsp; Nilpotent: all $\lambda = 0$<br>
+        Eigenvalue of $A^{-1} = 1/\lambda$, of $A^n = \lambda^n$
+    </div>
+
+    <div class="page-num" style="color:var(--ink-red)">— LMR Page 3 of 5 —</div>
+</div>
+
+<!-- LMR Page 4 -->
+<div class="notebook-page">
+    <div class="hw-title" style="color:var(--ink-red)">🔥 LMR Page 4: Complex Analysis & Diff. Equations</div>
+
+    <div class="formula-box red-box">
+        <div class="formula-label">Complex Analysis</div>
+        $z = re^{j\theta}$ &nbsp;|&nbsp; C-R: $u_x = v_y$, $u_y = -v_x$<br>
+        Cauchy: $f(a) = \frac{1}{2\pi j}\oint \frac{f(z)}{z-a}dz$<br>
+        Residue: $\oint f(z)dz = 2\pi j \sum \text{Res}$<br>
+        Simple pole: Res = $\lim_{z\to z_0}(z-z_0)f(z)$
+    </div>
+
+    <div class="formula-box red-box">
+        <div class="formula-label">Differential Equations</div>
+        Linear 1st order: IF = $e^{\int P\,dx}$, $y\cdot\text{IF} = \int Q\cdot\text{IF}\,dx$<br>
+        Exact: $\partial M/\partial y = \partial N/\partial x$<br>
+        2nd order CF: distinct $m_1,m_2 → c_1e^{m_1x}+c_2e^{m_2x}$<br>
+        Repeated: $(c_1+c_2x)e^{mx}$ &nbsp;|&nbsp; Complex $\alpha\pm j\beta$: $e^{\alpha x}(c_1\cos\beta x+c_2\sin\beta x)$<br>
+        PI for $e^{ax}$: $\frac{1}{F(a)}e^{ax}$ (if $F(a)=0$, multiply by $x$)
+    </div>
+
+    <div class="page-num" style="color:var(--ink-red)">— LMR Page 4 of 5 —</div>
+</div>
+
+<!-- LMR Page 5 -->
+<div class="notebook-page">
+    <div class="hw-title" style="color:var(--ink-red)">🔥 LMR Page 5: Probability & Vector Calculus</div>
+
+    <div class="formula-box red-box">
+        <div class="formula-label">Probability</div>
+        $P(A\cup B) = P(A)+P(B)-P(A\cap B)$<br>
+        Bayes: $P(A|B) = P(B|A)\cdot P(A)/P(B)$<br>
+        Var = $E[X^2]-(E[X])^2$ &nbsp;|&nbsp; $\text{Var}(aX+b) = a^2\text{Var}(X)$
+    </div>
+
+    <div class="formula-box red-box">
+        <div class="formula-label">Distribution Cheat Sheet</div>
+        Binomial: $\mu=np$, $\sigma^2=npq$<br>
+        Poisson: $\mu=\sigma^2=\lambda$ (mean = variance!)<br>
+        Uniform: $\mu=(a+b)/2$, $\sigma^2=(b-a)^2/12$<br>
+        Exponential: memoryless! $\mu=1/\lambda$<br>
+        Gaussian: 68-95-99.7 rule (1σ, 2σ, 3σ)
+    </div>
+
+    <div class="formula-box red-box">
+        <div class="formula-label">Vector Calculus</div>
+        $\nabla\times(\nabla f) = 0$ &nbsp;|&nbsp; $\nabla\cdot(\nabla\times\vec{F}) = 0$<br>
+        Green's (2D): line ↔ area &nbsp;|&nbsp; Stokes (3D): line ↔ surface (uses curl)<br>
+        Divergence (3D): surface ↔ volume (uses div)<br>
+        Directional derivative: $D_{\hat{u}}f = \nabla f\cdot\hat{u}$, max = $|\nabla f|$<br>
+        Polar Jacobian: $r$ &nbsp;|&nbsp; Spherical: $r^2\sin\theta$
+    </div>
+
+    <div style="text-align:center;margin-top:30px;padding:20px;border:3px solid var(--ink-red);border-radius:8px;background:rgba(192,57,43,0.04);">
+        <div style="font-family:'Caveat',cursive;font-size:1.8rem;font-weight:700;color:var(--ink-red);">
+            You've revised all of Engineering Mathematics! 🎉
+        </div>
+        <div style="font-family:'Kalam',cursive;font-size:1rem;color:var(--ink-blue);margin-top:8px;">
+            13 marks secured. Now go crack GATE 2027! 💪🔥
+        </div>
+    </div>
+
+    <div class="page-num" style="color:var(--ink-red)">— LMR Page 5 of 5 — END —</div>
+</div>
+
+<!-- FOOTER -->
+<div style="text-align:center;padding:40px 20px;color:#888;font-family:'Patrick Hand',cursive;">
+    <p style="font-size:1.3rem;font-family:'Caveat',cursive;color:var(--ink-blue);">📘 GATE 2027 Engineering Mathematics Handbook</p>
+    <p style="font-size:0.9rem;margin-top:6px;">Made with ❤️ for GATE aspirants • Share with your friends!</p>
+    <p style="font-size:0.75rem;margin-top:4px;color:#aaa;">Click 💾 Download & Share to send this to your study group</p>
+</div>
+
+<script>
+    // === Toast ===
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    // === Download PDF ===
+    function downloadPDF() {
+        showToast('📄 Opening print dialog — choose "Save as PDF"');
+        setTimeout(() => window.print(), 500);
+    }
+
+    // === Download HTML ===
+    function downloadHTML() {
+        try {
+            const html = document.documentElement.outerHTML;
+            const blob = new Blob(['<!DOCTYPE html>\n' + html], {type:'text/html;charset=utf-8'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'GATE_2027_Maths_Handbook.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('💾 Downloaded! Send this file to your friends 🎉');
+        } catch(e) {
+            showToast('⚠ Try right-click → Save As');
+        }
+    }
+
+    // === WhatsApp ===
+    function shareWhatsApp() {
+        const text = encodeURIComponent('📘 GATE 2027 Engineering Mathematics Handbook — Complete handwritten-style notes with all formulas, shortcuts & tricks!\n\nDownload: ' + window.location.href);
+        window.open('https://wa.me/?text=' + text, '_blank');
+    }
+
+    // === Telegram ===
+    function shareTelegram() {
+        const text = encodeURIComponent('📘 GATE 2027 Maths Handbook — Premium revision notes!');
+        const url = encodeURIComponent(window.location.href);
+        window.open(`https://t.me/share/url?url=${url}&text=${text}`, '_blank');
+    }
+
+    // === Copy Link ===
+    function copyLink() {
+        navigator.clipboard?.writeText(window.location.href).then(() => {
+            showToast('🔗 Link copied!');
+        }).catch(() => {
+            const ta = document.createElement('textarea');
+            ta.value = window.location.href;
+            ta.style.cssText = 'position:fixed;opacity:0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('🔗 Link copied!');
+        });
+    }
+
+    // === Scroll to section ===
+    function scrollToSection(id) {
+        document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
+    }
+
+    // === Active nav dot ===
+    const volSections = document.querySelectorAll('[id^="vol"], #cover');
+    const dots = document.querySelectorAll('.nav-dot');
+
+    const dotObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const id = entry.target.id;
+                const idx = id === 'cover' ? 0 : parseInt(id.replace('vol',''));
+                dots.forEach((d,i) => d.classList.toggle('active', i === idx));
+            }
+        });
+    }, {rootMargin: '-30% 0px -60% 0px'});
+
+    volSections.forEach(s => dotObserver.observe(s));
+</script>
+
+</body>
+</html>

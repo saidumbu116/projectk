@@ -1,0 +1,2899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GATE 2027 ECE Topper's Formula Bible - Complete revision guide with formulas, shortcuts, memory tricks for all subjects">
+    <title>GATE 2027 ECE — Topper's Formula Bible</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+            svg: { fontCache: 'global' },
+            startup: { ready: () => { MathJax.startup.defaultReady(); } }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a2e;
+            --bg-card-hover: #1e1e35;
+            --bg-sidebar: #0d0d15;
+            --text-primary: #e8e8f0;
+            --text-secondary: #a0a0b8;
+            --text-muted: #6a6a80;
+            --accent-blue: #4f8cff;
+            --accent-purple: #8b5cf6;
+            --accent-pink: #ec4899;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-red: #ef4444;
+            --accent-cyan: #06b6d4;
+            --accent-teal: #14b8a6;
+            --gradient-1: linear-gradient(135deg, #4f8cff, #8b5cf6);
+            --gradient-2: linear-gradient(135deg, #ec4899, #8b5cf6);
+            --gradient-3: linear-gradient(135deg, #10b981, #06b6d4);
+            --gradient-4: linear-gradient(135deg, #f59e0b, #ef4444);
+            --border-color: rgba(255,255,255,0.06);
+            --glass-bg: rgba(26, 26, 46, 0.6);
+            --glass-border: rgba(255,255,255,0.08);
+            --shadow-glow: 0 0 40px rgba(79, 140, 255, 0.08);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --radius-xs: 6px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent-blue) var(--bg-primary);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-blue); border-radius: 3px; }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            position: fixed;
+            left: 0; top: 0;
+            width: 280px;
+            height: 100vh;
+            background: var(--bg-sidebar);
+            border-right: 1px solid var(--border-color);
+            padding: 24px 0;
+            overflow-y: auto;
+            z-index: 1000;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sidebar-header {
+            padding: 0 20px 20px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 16px;
+        }
+
+        .sidebar-logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .sidebar-subtitle {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 4px;
+        }
+
+        .nav-section {
+            padding: 8px 12px;
+        }
+
+        .nav-section-title {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            padding: 8px 12px 4px;
+            font-weight: 600;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 500;
+            border-radius: var(--radius-xs);
+            transition: all 0.2s;
+            margin: 1px 0;
+        }
+
+        .nav-link:hover {
+            background: rgba(79, 140, 255, 0.08);
+            color: var(--text-primary);
+            transform: translateX(3px);
+        }
+
+        .nav-link.active {
+            background: rgba(79, 140, 255, 0.12);
+            color: var(--accent-blue);
+        }
+
+        .nav-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .nav-progress {
+            margin: 16px 12px;
+            padding: 12px;
+            background: rgba(79, 140, 255, 0.06);
+            border-radius: var(--radius-sm);
+            border: 1px solid rgba(79, 140, 255, 0.1);
+        }
+
+        .progress-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-1);
+            border-radius: 2px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            margin-left: 280px;
+            padding: 40px 60px;
+            max-width: 1100px;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            text-align: center;
+            padding: 80px 40px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 60px;
+            border-radius: var(--radius);
+            background: radial-gradient(ellipse at top, rgba(79, 140, 255, 0.08), transparent 60%),
+                        radial-gradient(ellipse at bottom right, rgba(139, 92, 246, 0.06), transparent 50%);
+            border: 1px solid var(--glass-border);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(79, 140, 255, 0.03), transparent, rgba(139, 92, 246, 0.03), transparent);
+            animation: heroRotate 20s linear infinite;
+        }
+
+        @keyframes heroRotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        .hero-content { position: relative; z-index: 1; }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 16px;
+            background: rgba(79, 140, 255, 0.1);
+            border: 1px solid rgba(79, 140, 255, 0.2);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            color: var(--accent-blue);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3.2rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #fff 0%, #a0a0b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero h1 span {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 32px;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-stat-label {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* ===== CHAPTER SECTIONS ===== */
+        .chapter {
+            margin-bottom: 80px;
+            scroll-margin-top: 40px;
+        }
+
+        .chapter-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .chapter-number {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .chapter-title-group h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .chapter-title-group .chapter-desc {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* ===== CARDS ===== */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 28px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 3px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover {
+            border-color: rgba(79, 140, 255, 0.15);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .card:hover::before { opacity: 1; }
+
+        .card-blue::before { background: var(--gradient-1); }
+        .card-purple::before { background: var(--gradient-2); }
+        .card-green::before { background: var(--gradient-3); }
+        .card-orange::before { background: var(--gradient-4); }
+
+        .card-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ===== FORMULA BOX ===== */
+        .formula-box {
+            background: rgba(79, 140, 255, 0.04);
+            border: 1px solid rgba(79, 140, 255, 0.1);
+            border-radius: var(--radius-sm);
+            padding: 16px 20px;
+            margin: 10px 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.92rem;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .formula-box:hover {
+            background: rgba(79, 140, 255, 0.07);
+            border-color: rgba(79, 140, 255, 0.2);
+        }
+
+        .formula-box.highlight {
+            background: rgba(139, 92, 246, 0.06);
+            border-color: rgba(139, 92, 246, 0.15);
+        }
+
+        .formula-box.important {
+            background: rgba(236, 72, 153, 0.05);
+            border-color: rgba(236, 72, 153, 0.15);
+        }
+
+        .formula-label {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        /* ===== GRID ===== */
+        .formula-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .formula-grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+
+        .grid-item {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 16px;
+            transition: all 0.2s;
+        }
+
+        .grid-item:hover {
+            background: rgba(255,255,255,0.04);
+            border-color: rgba(79, 140, 255, 0.15);
+        }
+
+        .grid-item h4 {
+            font-size: 0.8rem;
+            color: var(--accent-blue);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        /* ===== TAGS ===== */
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 10px;
+            border-radius: 50px;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .tag-gate { background: rgba(79, 140, 255, 0.12); color: var(--accent-blue); }
+        .tag-shortcut { background: rgba(16, 185, 129, 0.12); color: var(--accent-green); }
+        .tag-trick { background: rgba(245, 158, 11, 0.12); color: var(--accent-orange); }
+        .tag-important { background: rgba(236, 72, 153, 0.12); color: var(--accent-pink); }
+        .tag-caution { background: rgba(239, 68, 68, 0.12); color: var(--accent-red); }
+
+        /* ===== CALLOUT BOXES ===== */
+        .callout {
+            border-radius: var(--radius-sm);
+            padding: 16px 20px;
+            margin: 14px 0;
+            border-left: 3px solid;
+            font-size: 0.88rem;
+        }
+
+        .callout-trick {
+            background: rgba(245, 158, 11, 0.06);
+            border-color: var(--accent-orange);
+        }
+
+        .callout-mistake {
+            background: rgba(239, 68, 68, 0.06);
+            border-color: var(--accent-red);
+        }
+
+        .callout-gate {
+            background: rgba(79, 140, 255, 0.06);
+            border-color: var(--accent-blue);
+        }
+
+        .callout-tip {
+            background: rgba(16, 185, 129, 0.06);
+            border-color: var(--accent-green);
+        }
+
+        .callout-title {
+            font-weight: 700;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .callout-trick .callout-title { color: var(--accent-orange); }
+        .callout-mistake .callout-title { color: var(--accent-red); }
+        .callout-gate .callout-title { color: var(--accent-blue); }
+        .callout-tip .callout-title { color: var(--accent-green); }
+
+        /* ===== TABLE ===== */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 14px 0;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        th {
+            background: rgba(79, 140, 255, 0.08);
+            padding: 10px 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-blue);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        td {
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: rgba(255,255,255,0.02); }
+
+        /* ===== COLLAPSIBLE ===== */
+        .collapsible {
+            margin: 14px 0;
+        }
+
+        .collapsible-toggle {
+            width: 100%;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 12px 18px;
+            color: var(--text-primary);
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .collapsible-toggle:hover {
+            background: rgba(79, 140, 255, 0.06);
+            border-color: rgba(79, 140, 255, 0.15);
+        }
+
+        .collapsible-toggle::after {
+            content: '▸';
+            transition: transform 0.2s;
+        }
+
+        .collapsible-toggle.open::after {
+            transform: rotate(90deg);
+        }
+
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            padding: 0 18px;
+        }
+
+        .collapsible-content.open {
+            max-height: 5000px;
+            padding: 16px 18px;
+        }
+
+        /* ===== LAST MINUTE REVISION ===== */
+        .last-minute {
+            background: linear-gradient(135deg, rgba(79, 140, 255, 0.06), rgba(139, 92, 246, 0.06));
+            border: 1px solid rgba(79, 140, 255, 0.12);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            margin: 24px 0;
+        }
+
+        .last-minute h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.05rem;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .last-minute ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .last-minute li {
+            padding: 4px 0;
+            padding-left: 20px;
+            position: relative;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .last-minute li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-blue);
+        }
+
+        /* ===== SECTION TABS ===== */
+        .section-tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .section-tab {
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-secondary);
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .section-tab:hover, .section-tab.active {
+            background: rgba(79, 140, 255, 0.1);
+            border-color: rgba(79, 140, 255, 0.3);
+            color: var(--accent-blue);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        .mobile-toggle {
+            display: none;
+            position: fixed;
+            top: 16px; left: 16px;
+            width: 40px; height: 40px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 1001;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
+            .main-content { margin-left: 0; padding: 24px 20px; }
+            .mobile-toggle { display: flex; }
+            .hero h1 { font-size: 2rem; }
+            .hero { padding: 50px 24px; }
+            .formula-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ===== PRINT ===== */
+        @media print {
+            .sidebar, .mobile-toggle, .share-toolbar, .back-to-top, .toast { display: none !important; }
+            .main-content { margin-left: 0; padding: 20px; max-width: 100%; }
+            .card { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+            .hero { padding: 30px; }
+            body { background: #fff; color: #111; }
+            .formula-box { border: 1px solid #ccc; background: #f9f9f9; }
+            .chapter { page-break-before: auto; }
+            .last-minute { background: #f0f4ff !important; border: 1px solid #bcd !important; }
+            a { color: #111; }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        .chapter:nth-child(1) { animation-delay: 0.1s; }
+        .chapter:nth-child(2) { animation-delay: 0.15s; }
+
+        /* ===== MISC ===== */
+        ul.bullet-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        ul.bullet-list li {
+            padding: 5px 0 5px 22px;
+            position: relative;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+        }
+
+        ul.bullet-list li::before {
+            content: '•';
+            position: absolute;
+            left: 6px;
+            color: var(--accent-blue);
+            font-weight: bold;
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--border-color);
+            margin: 40px 0;
+        }
+
+        .highlight-text {
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+
+        .inline-formula {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(79, 140, 255, 0.08);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.85em;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        @media (max-width: 640px) {
+            .two-col { grid-template-columns: 1fr; }
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 44px;
+            height: 44px;
+            background: var(--gradient-1);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== DOWNLOAD / SHARE TOOLBAR ===== */
+        .share-toolbar {
+            position: fixed;
+            bottom: 0;
+            left: 280px;
+            right: 0;
+            background: rgba(13, 13, 21, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid var(--glass-border);
+            padding: 12px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            z-index: 998;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateY(100%);
+            flex-wrap: wrap;
+        }
+
+        .share-toolbar.visible {
+            transform: translateY(0);
+        }
+
+        .share-toolbar-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-right: 8px;
+        }
+
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 18px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            background: rgba(255,255,255,0.04);
+            color: var(--text-primary);
+            transition: all 0.25s ease;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .share-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .share-btn .btn-icon {
+            font-size: 1rem;
+            line-height: 1;
+        }
+
+        .share-btn-pdf {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(239, 68, 68, 0.08));
+            border-color: rgba(239, 68, 68, 0.25);
+            color: #f87171;
+        }
+        .share-btn-pdf:hover {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.25), rgba(239, 68, 68, 0.15));
+            border-color: rgba(239, 68, 68, 0.4);
+        }
+
+        .share-btn-html {
+            background: linear-gradient(135deg, rgba(79, 140, 255, 0.15), rgba(79, 140, 255, 0.08));
+            border-color: rgba(79, 140, 255, 0.25);
+            color: var(--accent-blue);
+        }
+        .share-btn-html:hover {
+            background: linear-gradient(135deg, rgba(79, 140, 255, 0.25), rgba(79, 140, 255, 0.15));
+            border-color: rgba(79, 140, 255, 0.4);
+        }
+
+        .share-btn-wa {
+            background: linear-gradient(135deg, rgba(37, 211, 102, 0.15), rgba(37, 211, 102, 0.08));
+            border-color: rgba(37, 211, 102, 0.25);
+            color: #25d366;
+        }
+        .share-btn-wa:hover {
+            background: linear-gradient(135deg, rgba(37, 211, 102, 0.25), rgba(37, 211, 102, 0.15));
+            border-color: rgba(37, 211, 102, 0.4);
+        }
+
+        .share-btn-tg {
+            background: linear-gradient(135deg, rgba(0, 136, 204, 0.15), rgba(0, 136, 204, 0.08));
+            border-color: rgba(0, 136, 204, 0.25);
+            color: #0088cc;
+        }
+        .share-btn-tg:hover {
+            background: linear-gradient(135deg, rgba(0, 136, 204, 0.25), rgba(0, 136, 204, 0.15));
+            border-color: rgba(0, 136, 204, 0.4);
+        }
+
+        .share-btn-copy {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(139, 92, 246, 0.08));
+            border-color: rgba(139, 92, 246, 0.25);
+            color: var(--accent-purple);
+        }
+        .share-btn-copy:hover {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(139, 92, 246, 0.15));
+            border-color: rgba(139, 92, 246, 0.4);
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            color: var(--accent-green);
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            z-index: 10000;
+            opacity: 0;
+            transform: translateY(-10px) scale(0.95);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        @media (max-width: 768px) {
+            .share-toolbar {
+                left: 0;
+                padding: 10px 16px;
+                gap: 6px;
+            }
+            .share-toolbar-label { display: none; }
+            .share-btn { padding: 8px 12px; font-size: 0.72rem; }
+            .share-btn span.btn-label { display: none; }
+        }
+
+        .search-box {
+            margin: 12px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 8px 12px 8px 32px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-xs);
+            color: var(--text-primary);
+            font-size: 0.8rem;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .search-box input:focus {
+            border-color: rgba(79, 140, 255, 0.3);
+            background: rgba(79, 140, 255, 0.04);
+        }
+
+        .search-box::before {
+            content: '🔍';
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.7rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Mobile Toggle -->
+<button class="mobile-toggle" onclick="toggleSidebar()" aria-label="Toggle navigation">☰</button>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div class="sidebar-logo">GATE 2027 ECE</div>
+        <div class="sidebar-subtitle">Topper's Formula Bible</div>
+    </div>
+
+    <div class="search-box">
+        <input type="text" placeholder="Search topics..." id="searchInput" onkeyup="searchTopics()">
+    </div>
+
+    <nav class="nav-section">
+        <div class="nav-section-title">Core Subjects</div>
+        <a href="#network" class="nav-link" data-section="network"><span class="nav-icon" style="background:rgba(79,140,255,0.15);color:var(--accent-blue)">⚡</span> Network Theory</a>
+        <a href="#signals" class="nav-link" data-section="signals"><span class="nav-icon" style="background:rgba(139,92,246,0.15);color:var(--accent-purple)">〰️</span> Signals & Systems</a>
+        <a href="#analog" class="nav-link" data-section="analog"><span class="nav-icon" style="background:rgba(236,72,153,0.15);color:var(--accent-pink)">🔌</span> Analog Electronics</a>
+        <a href="#digital" class="nav-link" data-section="digital"><span class="nav-icon" style="background:rgba(16,185,129,0.15);color:var(--accent-green)">🔢</span> Digital Electronics</a>
+        <a href="#control" class="nav-link" data-section="control"><span class="nav-icon" style="background:rgba(6,182,212,0.15);color:var(--accent-cyan)">🎯</span> Control Systems</a>
+        <a href="#emft" class="nav-link" data-section="emft"><span class="nav-icon" style="background:rgba(245,158,11,0.15);color:var(--accent-orange)">🧲</span> EMFT</a>
+        <a href="#comm" class="nav-link" data-section="comm"><span class="nav-icon" style="background:rgba(239,68,68,0.15);color:var(--accent-red)">📡</span> Communications</a>
+        <a href="#devices" class="nav-link" data-section="devices"><span class="nav-icon" style="background:rgba(20,184,166,0.15);color:var(--accent-teal)">💎</span> Electronic Devices</a>
+
+        <div class="nav-section-title" style="margin-top:12px">Support</div>
+        <a href="#math" class="nav-link" data-section="math"><span class="nav-icon" style="background:rgba(79,140,255,0.15);color:var(--accent-blue)">📐</span> Engg. Mathematics</a>
+        <a href="#aptitude" class="nav-link" data-section="aptitude"><span class="nav-icon" style="background:rgba(139,92,246,0.15);color:var(--accent-purple)">🧠</span> Aptitude</a>
+    </nav>
+
+    <div class="nav-progress">
+        <div class="progress-label">Revision Progress</div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+</aside>
+
+<!-- Main Content -->
+<main class="main-content">
+
+    <!-- HERO -->
+    <section class="hero animate-in">
+        <div class="hero-content">
+            <div class="hero-badge">🎓 GATE 2027 • Electronics & Communication</div>
+            <h1>Topper's <span>Formula Bible</span></h1>
+            <p>Your ultimate revision companion — every formula, every shortcut, every trick you need to crack GATE ECE in one place.</p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-value">10</div>
+                    <div class="hero-stat-label">Subjects</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">500+</div>
+                    <div class="hero-stat-label">Formulas</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">100+</div>
+                    <div class="hero-stat-label">Shortcuts</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">1-2 hr</div>
+                    <div class="hero-stat-label">Full Revision</div>
+                </div>
+            </div>
+
+            <!-- Hero Action Buttons -->
+            <div style="margin-top:36px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+                <button onclick="downloadPDF()" class="share-btn share-btn-pdf" style="font-size:0.9rem;padding:12px 28px;">
+                    <span class="btn-icon">📄</span> <span>Save as PDF</span>
+                </button>
+                <button onclick="downloadHTML()" class="share-btn share-btn-html" style="font-size:0.9rem;padding:12px 28px;">
+                    <span class="btn-icon">💾</span> <span>Download & Share</span>
+                </button>
+                <button onclick="shareWhatsApp()" class="share-btn share-btn-wa" style="font-size:0.9rem;padding:12px 28px;">
+                    <span class="btn-icon">💬</span> <span>WhatsApp</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 1: NETWORK THEORY -->
+    <!-- ========================================================= -->
+    <section class="chapter" id="network">
+        <div class="chapter-header">
+            <div class="chapter-number" style="background:var(--gradient-1)">01</div>
+            <div class="chapter-title-group">
+                <h2>Network Theory</h2>
+                <div class="chapter-desc">GATE weightage: 8–12 marks • High scoring & formulaic</div>
+            </div>
+        </div>
+
+        <!-- Formula Sheet -->
+        <div class="card card-blue">
+            <div class="card-title">⚡ Core Formulas <span class="tag tag-important">Must Know</span></div>
+
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Ohm's Law</h4>
+                    <div class="formula-box">$V = IR$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Power</h4>
+                    <div class="formula-box">$P = VI = I^2R = \frac{V^2}{R}$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Conductance</h4>
+                    <div class="formula-box">$G = \frac{1}{R}$, unit: Siemens (S)</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Energy</h4>
+                    <div class="formula-box">$E = Pt = \frac{1}{2}CV^2 = \frac{1}{2}LI^2$</div>
+                </div>
+            </div>
+
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Series Resistance</h4>
+                    <div class="formula-box">$R_{eq} = R_1 + R_2 + \cdots + R_n$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Parallel Resistance</h4>
+                    <div class="formula-box">$\frac{1}{R_{eq}} = \frac{1}{R_1} + \frac{1}{R_2} + \cdots$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Two Parallel Resistors</h4>
+                    <div class="formula-box highlight">$R_{eq} = \frac{R_1 \cdot R_2}{R_1 + R_2}$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>N Equal Resistors (Parallel)</h4>
+                    <div class="formula-box highlight">$R_{eq} = \frac{R}{N}$</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-blue">
+            <div class="card-title">⚡ KCL & KVL</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>KCL (Kirchhoff's Current Law)</h4>
+                    <div class="formula-box">$\sum I_{in} = \sum I_{out}$</div>
+                    <p style="font-size:0.8rem;color:var(--text-muted);margin-top:8px;">Sum of currents at a node = 0</p>
+                </div>
+                <div class="grid-item">
+                    <h4>KVL (Kirchhoff's Voltage Law)</h4>
+                    <div class="formula-box">$\sum V = 0 \text{ (around any closed loop)}$</div>
+                    <p style="font-size:0.8rem;color:var(--text-muted);margin-top:8px;">Sum of voltages in a loop = 0</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-blue">
+            <div class="card-title">⚡ Voltage & Current Divider</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Voltage Divider (Series)</h4>
+                    <div class="formula-box">$V_x = V_{total} \times \frac{R_x}{R_1 + R_2}$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Current Divider (Parallel)</h4>
+                    <div class="formula-box">$I_1 = I_{total} \times \frac{R_2}{R_1 + R_2}$</div>
+                    <p style="font-size:0.78rem;color:var(--accent-orange);margin-top:6px;">⚠ Note: Opposite resistor on top!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-blue">
+            <div class="card-title">⚡ Capacitors & Inductors</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Capacitor</h4>
+                    <div class="formula-box">$i = C\frac{dv}{dt}$</div>
+                    <div class="formula-box" style="margin-top:8px">$V = \frac{1}{C}\int i\,dt$</div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px;">Series: $\frac{1}{C_{eq}} = \sum \frac{1}{C_i}$ &nbsp;|&nbsp; Parallel: $C_{eq} = \sum C_i$</p>
+                </div>
+                <div class="grid-item">
+                    <h4>Inductor</h4>
+                    <div class="formula-box">$v = L\frac{di}{dt}$</div>
+                    <div class="formula-box" style="margin-top:8px">$I = \frac{1}{L}\int v\,dt$</div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px;">Series: $L_{eq} = \sum L_i$ &nbsp;|&nbsp; Parallel: $\frac{1}{L_{eq}} = \sum \frac{1}{L_i}$</p>
+                </div>
+            </div>
+            <div class="callout callout-trick">
+                <div class="callout-title">💡 Memory Trick</div>
+                Capacitors combine like <strong>resistors in parallel</strong> and vice versa. "Capacitor is the opposite of Resistor in series/parallel."
+            </div>
+        </div>
+
+        <div class="card card-blue">
+            <div class="card-title">⚡ Source Transformation & Network Theorems</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Source Transformation</h4>
+                    <div class="formula-box">$V_s = I_s \times R_s$</div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px;">Voltage source (series R) ↔ Current source (parallel R)</p>
+                </div>
+                <div class="grid-item">
+                    <h4>Superposition Theorem</h4>
+                    <p style="font-size:0.85rem;color:var(--text-secondary);">Turn off all sources except one → Find contribution → Add all. <br><strong>Voltage source → Short</strong><br><strong>Current source → Open</strong></p>
+                </div>
+            </div>
+
+            <div class="formula-grid" style="margin-top:16px">
+                <div class="grid-item">
+                    <h4>Thevenin's Theorem</h4>
+                    <div class="formula-box">$V_{Th}$ = Open circuit voltage</div>
+                    <div class="formula-box" style="margin-top:6px">$R_{Th}$ = Deactivate sources, find $R_{eq}$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Norton's Theorem</h4>
+                    <div class="formula-box">$I_N$ = Short circuit current</div>
+                    <div class="formula-box" style="margin-top:6px">$R_N = R_{Th}$, $I_N = \frac{V_{Th}}{R_{Th}}$</div>
+                </div>
+            </div>
+
+            <div class="formula-box important" style="margin-top:16px">
+                <div class="formula-label">Maximum Power Transfer</div>
+                $R_L = R_{Th}$ → $P_{max} = \frac{V_{Th}^2}{4R_{Th}}$
+            </div>
+        </div>
+
+        <div class="card card-blue">
+            <div class="card-title">⚡ Star-Delta (Y-Δ) Transformation</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Δ → Y (Delta to Star)</h4>
+                    <div class="formula-box">$R_1 = \frac{R_b \cdot R_c}{R_a + R_b + R_c}$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Y → Δ (Star to Delta)</h4>
+                    <div class="formula-box">$R_a = \frac{R_1R_2 + R_2R_3 + R_3R_1}{R_1}$</div>
+                </div>
+            </div>
+            <div class="callout callout-tip">
+                <div class="callout-title">🎯 Shortcut for Equal Resistors</div>
+                If all Δ resistors = R, then each Y resistor = R/3.<br>
+                If all Y resistors = R, then each Δ resistor = 3R.
+            </div>
+        </div>
+
+        <div class="card card-blue">
+            <div class="card-title">⚡ AC Circuits & Phasors</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Impedance</h4>
+                    <div class="formula-box">$Z_R = R$, $Z_L = j\omega L$, $Z_C = \frac{1}{j\omega C}$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Resonance (Series RLC)</h4>
+                    <div class="formula-box">$\omega_0 = \frac{1}{\sqrt{LC}}$, $Q = \frac{\omega_0 L}{R} = \frac{1}{R}\sqrt{\frac{L}{C}}$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Power in AC</h4>
+                    <div class="formula-box">$P = V_{rms}I_{rms}\cos\phi$</div>
+                    <div class="formula-box" style="margin-top:6px">$S = P + jQ$, $|S| = V_{rms}I_{rms}$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Bandwidth</h4>
+                    <div class="formula-box">$BW = \frac{\omega_0}{Q} = \frac{R}{L}$ (series RLC)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-blue">
+            <div class="card-title">⚡ Transient Analysis</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>RC Circuit</h4>
+                    <div class="formula-box">$v(t) = V_f + (V_i - V_f)e^{-t/\tau}$</div>
+                    <div class="formula-box" style="margin-top:6px">$\tau = RC$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>RL Circuit</h4>
+                    <div class="formula-box">$i(t) = I_f + (I_i - I_f)e^{-t/\tau}$</div>
+                    <div class="formula-box" style="margin-top:6px">$\tau = \frac{L}{R}$</div>
+                </div>
+            </div>
+            <div class="callout callout-trick">
+                <div class="callout-title">💡 Universal Formula</div>
+                $x(t) = x(\infty) + [x(0) - x(\infty)]e^{-t/\tau}$ — works for ANY first-order circuit!
+            </div>
+        </div>
+
+        <div class="card card-blue">
+            <div class="card-title">⚡ Two-Port Networks</div>
+            <div class="table-wrapper">
+                <table>
+                    <tr><th>Parameter</th><th>Equations</th><th>Condition</th></tr>
+                    <tr><td>Z-parameters</td><td>$V_1 = Z_{11}I_1 + Z_{12}I_2$</td><td>Open circuit</td></tr>
+                    <tr><td>Y-parameters</td><td>$I_1 = Y_{11}V_1 + Y_{12}V_2$</td><td>Short circuit</td></tr>
+                    <tr><td>h-parameters</td><td>$V_1 = h_{11}I_1 + h_{12}V_2$</td><td>Hybrid</td></tr>
+                    <tr><td>ABCD</td><td>$V_1 = AV_2 - BI_2$</td><td>$AD - BC = 1$</td></tr>
+                </table>
+            </div>
+            <div class="callout callout-gate">
+                <div class="callout-title">📝 GATE Pattern</div>
+                Two-port network problems appear almost every year. Focus on Z and ABCD parameters. Reciprocal: $Z_{12} = Z_{21}$. Symmetrical: $Z_{11} = Z_{22}$.
+            </div>
+        </div>
+
+        <div class="last-minute">
+            <h3>⏱ Last-Minute Revision — Network Theory</h3>
+            <ul>
+                <li>$V = IR$, $P = VI = I^2R = V^2/R$</li>
+                <li>Series: $R_{eq} = R_1 + R_2$. Parallel: Product/Sum for 2 resistors</li>
+                <li>VD: same R on top. CD: opposite R on top</li>
+                <li>Capacitor in series = resistor in parallel (reciprocal formula)</li>
+                <li>$\tau_{RC} = RC$, $\tau_{RL} = L/R$</li>
+                <li>$R_L = R_{Th}$ for max power, $P_{max} = V_{Th}^2/4R_{Th}$</li>
+                <li>Resonance: $\omega_0 = 1/\sqrt{LC}$</li>
+                <li>$x(t) = x(\infty) + [x(0) - x(\infty)]e^{-t/\tau}$</li>
+                <li>ABCD: $AD - BC = 1$</li>
+                <li>Δ→Y: product of adjacent / sum of all</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 2: SIGNALS & SYSTEMS -->
+    <!-- ========================================================= -->
+    <section class="chapter" id="signals">
+        <div class="chapter-header">
+            <div class="chapter-number" style="background:var(--gradient-2)">02</div>
+            <div class="chapter-title-group">
+                <h2>Signals & Systems</h2>
+                <div class="chapter-desc">GATE weightage: 8–10 marks • Transform-heavy, practice-intensive</div>
+            </div>
+        </div>
+
+        <div class="card card-purple">
+            <div class="card-title">〰️ Signal Classification & Operations</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Even & Odd Decomposition</h4>
+                    <div class="formula-box">$x_e(t) = \frac{x(t) + x(-t)}{2}$</div>
+                    <div class="formula-box" style="margin-top:6px">$x_o(t) = \frac{x(t) - x(-t)}{2}$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Energy & Power</h4>
+                    <div class="formula-box">$E = \int_{-\infty}^{\infty}|x(t)|^2\,dt$</div>
+                    <div class="formula-box" style="margin-top:6px">$P = \lim_{T\to\infty}\frac{1}{2T}\int_{-T}^{T}|x(t)|^2\,dt$</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-purple">
+            <div class="card-title">〰️ Fourier Series</div>
+            <div class="formula-box">
+                <div class="formula-label">Trigonometric Form</div>
+                $x(t) = a_0 + \sum_{n=1}^{\infty}\left[a_n\cos(n\omega_0 t) + b_n\sin(n\omega_0 t)\right]$
+            </div>
+            <div class="formula-grid" style="margin-top:12px">
+                <div class="grid-item">
+                    <h4>Coefficients</h4>
+                    <div class="formula-box">$a_0 = \frac{1}{T}\int_0^T x(t)\,dt$</div>
+                    <div class="formula-box" style="margin-top:6px">$a_n = \frac{2}{T}\int_0^T x(t)\cos(n\omega_0 t)\,dt$</div>
+                    <div class="formula-box" style="margin-top:6px">$b_n = \frac{2}{T}\int_0^T x(t)\sin(n\omega_0 t)\,dt$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Exponential Form</h4>
+                    <div class="formula-box">$x(t) = \sum_{n=-\infty}^{\infty} c_n e^{jn\omega_0 t}$</div>
+                    <div class="formula-box" style="margin-top:6px">$c_n = \frac{1}{T}\int_0^T x(t)e^{-jn\omega_0 t}\,dt$</div>
+                </div>
+            </div>
+            <div class="callout callout-trick">
+                <div class="callout-title">💡 Symmetry Shortcuts</div>
+                Even function → $b_n = 0$ (only cosines). Odd function → $a_n = 0$ (only sines). Half-wave symmetry → even harmonics = 0.
+            </div>
+        </div>
+
+        <div class="card card-purple">
+            <div class="card-title">〰️ Fourier Transform</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Forward Transform</h4>
+                    <div class="formula-box">$X(\omega) = \int_{-\infty}^{\infty}x(t)e^{-j\omega t}\,dt$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Inverse Transform</h4>
+                    <div class="formula-box">$x(t) = \frac{1}{2\pi}\int_{-\infty}^{\infty}X(\omega)e^{j\omega t}\,d\omega$</div>
+                </div>
+            </div>
+
+            <div class="table-wrapper" style="margin-top:16px">
+                <table>
+                    <tr><th>Property</th><th>Time Domain</th><th>Frequency Domain</th></tr>
+                    <tr><td>Linearity</td><td>$ax_1(t) + bx_2(t)$</td><td>$aX_1(\omega) + bX_2(\omega)$</td></tr>
+                    <tr><td>Time Shifting</td><td>$x(t-t_0)$</td><td>$X(\omega)e^{-j\omega t_0}$</td></tr>
+                    <tr><td>Freq. Shifting</td><td>$x(t)e^{j\omega_0 t}$</td><td>$X(\omega - \omega_0)$</td></tr>
+                    <tr><td>Time Scaling</td><td>$x(at)$</td><td>$\frac{1}{|a|}X\left(\frac{\omega}{a}\right)$</td></tr>
+                    <tr><td>Convolution</td><td>$x_1(t)*x_2(t)$</td><td>$X_1(\omega)\cdot X_2(\omega)$</td></tr>
+                    <tr><td>Multiplication</td><td>$x_1(t)\cdot x_2(t)$</td><td>$\frac{1}{2\pi}X_1(\omega)*X_2(\omega)$</td></tr>
+                    <tr><td>Differentiation</td><td>$\frac{d}{dt}x(t)$</td><td>$j\omega X(\omega)$</td></tr>
+                    <tr><td>Parseval's</td><td>$\int|x(t)|^2 dt$</td><td>$\frac{1}{2\pi}\int|X(\omega)|^2 d\omega$</td></tr>
+                </table>
+            </div>
+
+            <div class="table-wrapper" style="margin-top:16px">
+                <table>
+                    <tr><th>Signal</th><th>Fourier Transform</th></tr>
+                    <tr><td>$\delta(t)$</td><td>$1$</td></tr>
+                    <tr><td>$1$</td><td>$2\pi\delta(\omega)$</td></tr>
+                    <tr><td>$u(t)$</td><td>$\pi\delta(\omega) + \frac{1}{j\omega}$</td></tr>
+                    <tr><td>$e^{-at}u(t)$</td><td>$\frac{1}{a + j\omega}$</td></tr>
+                    <tr><td>$e^{-a|t|}$</td><td>$\frac{2a}{a^2 + \omega^2}$</td></tr>
+                    <tr><td>$\text{rect}(t/\tau)$</td><td>$\tau\,\text{sinc}(\omega\tau/2\pi)$</td></tr>
+                    <tr><td>$\text{sinc}(Wt)$</td><td>$\frac{\pi}{W}\text{rect}(\omega/2W)$</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="card card-purple">
+            <div class="card-title">〰️ Laplace Transform <span class="tag tag-gate">High GATE Weightage</span></div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Definition</h4>
+                    <div class="formula-box">$X(s) = \int_0^{\infty}x(t)e^{-st}\,dt$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Initial & Final Value</h4>
+                    <div class="formula-box">$x(0^+) = \lim_{s\to\infty}sX(s)$</div>
+                    <div class="formula-box" style="margin-top:6px">$x(\infty) = \lim_{s\to 0}sX(s)$</div>
+                </div>
+            </div>
+
+            <div class="table-wrapper" style="margin-top:16px">
+                <table>
+                    <tr><th>$x(t)$</th><th>$X(s)$</th><th>ROC</th></tr>
+                    <tr><td>$\delta(t)$</td><td>$1$</td><td>All $s$</td></tr>
+                    <tr><td>$u(t)$</td><td>$\frac{1}{s}$</td><td>$\text{Re}(s) > 0$</td></tr>
+                    <tr><td>$e^{-at}u(t)$</td><td>$\frac{1}{s+a}$</td><td>$\text{Re}(s) > -a$</td></tr>
+                    <tr><td>$t^n u(t)$</td><td>$\frac{n!}{s^{n+1}}$</td><td>$\text{Re}(s) > 0$</td></tr>
+                    <tr><td>$\sin(\omega t)u(t)$</td><td>$\frac{\omega}{s^2+\omega^2}$</td><td>$\text{Re}(s) > 0$</td></tr>
+                    <tr><td>$\cos(\omega t)u(t)$</td><td>$\frac{s}{s^2+\omega^2}$</td><td>$\text{Re}(s) > 0$</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="card card-purple">
+            <div class="card-title">〰️ Z-Transform (Discrete-Time)</div>
+            <div class="formula-box">
+                <div class="formula-label">Definition</div>
+                $X(z) = \sum_{n=-\infty}^{\infty}x[n]z^{-n}$
+            </div>
+            <div class="table-wrapper" style="margin-top:16px">
+                <table>
+                    <tr><th>$x[n]$</th><th>$X(z)$</th><th>ROC</th></tr>
+                    <tr><td>$\delta[n]$</td><td>$1$</td><td>All $z$</td></tr>
+                    <tr><td>$u[n]$</td><td>$\frac{1}{1-z^{-1}}$</td><td>$|z| > 1$</td></tr>
+                    <tr><td>$a^n u[n]$</td><td>$\frac{1}{1-az^{-1}}$</td><td>$|z| > |a|$</td></tr>
+                    <tr><td>$na^n u[n]$</td><td>$\frac{az^{-1}}{(1-az^{-1})^2}$</td><td>$|z| > |a|$</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="card card-purple">
+            <div class="card-title">〰️ LTI Systems & Convolution</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Continuous Convolution</h4>
+                    <div class="formula-box">$y(t) = x(t) * h(t) = \int_{-\infty}^{\infty}x(\tau)h(t-\tau)\,d\tau$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Discrete Convolution</h4>
+                    <div class="formula-box">$y[n] = x[n] * h[n] = \sum_{k=-\infty}^{\infty}x[k]h[n-k]$</div>
+                </div>
+            </div>
+            <div class="callout callout-tip">
+                <div class="callout-title">🎯 BIBO Stability</div>
+                <strong>Continuous:</strong> $\int_{-\infty}^{\infty}|h(t)|\,dt < \infty$ → Stable. ROC includes $j\omega$ axis.<br>
+                <strong>Discrete:</strong> $\sum_{n=-\infty}^{\infty}|h[n]| < \infty$ → Stable. ROC includes unit circle.<br>
+                <strong>Causal:</strong> $h(t) = 0$ for $t < 0$. ROC is right-half plane.
+            </div>
+        </div>
+
+        <div class="card card-purple">
+            <div class="card-title">〰️ Sampling Theorem</div>
+            <div class="formula-box important">
+                <div class="formula-label">Nyquist Criterion</div>
+                $f_s \geq 2f_{max}$ (Nyquist rate = $2f_{max}$)
+            </div>
+            <div class="callout callout-mistake">
+                <div class="callout-title">⚠ Common Mistake</div>
+                Don't confuse Nyquist <strong>rate</strong> ($2f_{max}$) with Nyquist <strong>interval</strong> ($\frac{1}{2f_{max}}$). If $f_s < 2f_{max}$, aliasing occurs.
+            </div>
+        </div>
+
+        <div class="last-minute">
+            <h3>⏱ Last-Minute Revision — Signals & Systems</h3>
+            <ul>
+                <li>Convolution in time = Multiplication in frequency</li>
+                <li>$e^{-at}u(t) \leftrightarrow \frac{1}{s+a}$ (Laplace), $\frac{1}{a+j\omega}$ (Fourier)</li>
+                <li>FT of rect = sinc, FT of sinc = rect (Duality!)</li>
+                <li>BIBO stable: ROC includes $j\omega$-axis (CT) or unit circle (DT)</li>
+                <li>Causal + Stable: All poles in left half / inside unit circle</li>
+                <li>Nyquist: $f_s \geq 2f_{max}$ to avoid aliasing</li>
+                <li>$a^n u[n] \leftrightarrow \frac{1}{1-az^{-1}}$, $|z|>|a|$</li>
+                <li>Initial value: $\lim_{s\to\infty}sX(s)$, Final value: $\lim_{s\to 0}sX(s)$</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 3: ANALOG ELECTRONICS -->
+    <!-- ========================================================= -->
+    <section class="chapter" id="analog">
+        <div class="chapter-header">
+            <div class="chapter-number" style="background:linear-gradient(135deg,#ec4899,#f43f5e)">03</div>
+            <div class="chapter-title-group">
+                <h2>Analog Electronics</h2>
+                <div class="chapter-desc">GATE weightage: 8–10 marks • Op-amps & BJT/MOSFET analysis</div>
+            </div>
+        </div>
+
+        <div class="card card-purple">
+            <div class="card-title">🔌 Diode Circuits</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Diode Equation</h4>
+                    <div class="formula-box">$I = I_s\left(e^{V_D/nV_T} - 1\right)$</div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px">$V_T = kT/q \approx 26\text{mV}$ at 300K</p>
+                </div>
+                <div class="grid-item">
+                    <h4>Zener Regulator</h4>
+                    <div class="formula-box">$R_s = \frac{V_{in} - V_Z}{I_Z + I_L}$</div>
+                </div>
+            </div>
+            <div class="callout callout-trick">
+                <div class="callout-title">💡 Quick Check</div>
+                Si diode: $V_{on} \approx 0.7V$, Ge diode: $V_{on} \approx 0.3V$. For ideal diode analysis, assume $V_{on} = 0$.
+            </div>
+        </div>
+
+        <div class="card card-purple">
+            <div class="card-title">🔌 BJT Biasing & Small Signal <span class="tag tag-gate">GATE Favorite</span></div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>BJT Relations</h4>
+                    <div class="formula-box">$I_C = \beta I_B$, $I_E = I_C + I_B$</div>
+                    <div class="formula-box" style="margin-top:6px">$I_E = (\beta + 1)I_B$, $\alpha = \frac{\beta}{\beta+1}$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Transconductance</h4>
+                    <div class="formula-box highlight">$g_m = \frac{I_C}{V_T} = \frac{I_C}{26\text{mV}}$</div>
+                    <div class="formula-box" style="margin-top:6px">$r_\pi = \frac{\beta}{g_m} = \frac{V_T}{I_B}$</div>
+                </div>
+            </div>
+
+            <div class="table-wrapper" style="margin-top:16px">
+                <table>
+                    <tr><th>Configuration</th><th>$A_v$</th><th>$R_{in}$</th><th>$R_{out}$</th></tr>
+                    <tr><td>Common Emitter (CE)</td><td>$-g_m R_C$</td><td>$r_\pi$</td><td>$R_C$</td></tr>
+                    <tr><td>Common Collector (CC)</td><td>$\approx 1$</td><td>High</td><td>$\frac{1}{g_m}$</td></tr>
+                    <tr><td>Common Base (CB)</td><td>$g_m R_C$</td><td>$\frac{1}{g_m}$</td><td>$R_C$</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="card card-purple">
+            <div class="card-title">🔌 MOSFET <span class="tag tag-important">Very Important</span></div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Saturation Region</h4>
+                    <div class="formula-box">$I_D = \frac{1}{2}\mu_n C_{ox}\frac{W}{L}(V_{GS} - V_{th})^2$</div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px">Condition: $V_{DS} \geq V_{GS} - V_{th}$</p>
+                </div>
+                <div class="grid-item">
+                    <h4>Linear (Triode) Region</h4>
+                    <div class="formula-box">$I_D = \mu_n C_{ox}\frac{W}{L}\left[(V_{GS}-V_{th})V_{DS} - \frac{V_{DS}^2}{2}\right]$</div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px">Condition: $V_{DS} < V_{GS} - V_{th}$</p>
+                </div>
+            </div>
+            <div class="formula-grid" style="margin-top:12px">
+                <div class="grid-item">
+                    <h4>Transconductance</h4>
+                    <div class="formula-box">$g_m = \frac{2I_D}{V_{GS} - V_{th}} = \sqrt{2\mu_n C_{ox}\frac{W}{L}I_D}$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Output Resistance</h4>
+                    <div class="formula-box">$r_o = \frac{1}{\lambda I_D} = \frac{V_A}{I_D}$</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-purple">
+            <div class="card-title">🔌 Operational Amplifier <span class="tag tag-gate">Most Asked</span></div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Inverting Amplifier</h4>
+                    <div class="formula-box">$A_v = -\frac{R_f}{R_1}$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Non-Inverting Amplifier</h4>
+                    <div class="formula-box">$A_v = 1 + \frac{R_f}{R_1}$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Summing Amplifier</h4>
+                    <div class="formula-box">$V_o = -R_f\left(\frac{V_1}{R_1} + \frac{V_2}{R_2} + \cdots\right)$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Difference Amplifier</h4>
+                    <div class="formula-box">$V_o = \frac{R_f}{R_1}(V_2 - V_1)$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Integrator</h4>
+                    <div class="formula-box">$V_o = -\frac{1}{R_1C}\int V_{in}\,dt$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Differentiator</h4>
+                    <div class="formula-box">$V_o = -R_fC\frac{dV_{in}}{dt}$</div>
+                </div>
+            </div>
+
+            <div class="callout callout-tip">
+                <div class="callout-title">🎯 Golden Rules of Ideal Op-Amp</div>
+                1. <strong>Virtual Short:</strong> $V^+ = V^-$ (in negative feedback)<br>
+                2. <strong>No input current:</strong> $I^+ = I^- = 0$<br>
+                3. Infinite open-loop gain, infinite input impedance, zero output impedance
+            </div>
+        </div>
+
+        <div class="card card-purple">
+            <div class="card-title">🔌 Feedback Amplifiers & Oscillators</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Feedback Gain</h4>
+                    <div class="formula-box">$A_f = \frac{A}{1 + A\beta}$</div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px">$A$ = open-loop gain, $\beta$ = feedback factor</p>
+                </div>
+                <div class="grid-item">
+                    <h4>Barkhausen Criterion</h4>
+                    <div class="formula-box important">$|A\beta| = 1$ and $\angle A\beta = 0°$ or $360°$</div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px">Condition for sustained oscillation</p>
+                </div>
+            </div>
+            <div class="table-wrapper" style="margin-top:16px">
+                <table>
+                    <tr><th>Oscillator</th><th>Frequency</th><th>Key Point</th></tr>
+                    <tr><td>Wien Bridge</td><td>$f = \frac{1}{2\pi RC}$</td><td>Min gain = 3</td></tr>
+                    <tr><td>Phase Shift</td><td>$f = \frac{1}{2\pi RC\sqrt{6}}$</td><td>Min gain = 29 (for RC)</td></tr>
+                    <tr><td>Colpitts</td><td>$f = \frac{1}{2\pi\sqrt{LC_T}}$</td><td>$C_T = \frac{C_1 C_2}{C_1+C_2}$</td></tr>
+                    <tr><td>Hartley</td><td>$f = \frac{1}{2\pi\sqrt{L_T C}}$</td><td>$L_T = L_1 + L_2$</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="last-minute">
+            <h3>⏱ Last-Minute Revision — Analog Electronics</h3>
+            <ul>
+                <li>$g_m = I_C/V_T$ (BJT), $g_m = 2I_D/(V_{GS}-V_{th})$ (MOSFET)</li>
+                <li>CE: $A_v = -g_mR_C$, CC: $A_v \approx 1$, CB: $A_v = g_mR_C$</li>
+                <li>Inverting: $-R_f/R_1$, Non-Inv: $1 + R_f/R_1$</li>
+                <li>Ideal Op-Amp: $V^+ = V^-$, $I^+ = I^- = 0$</li>
+                <li>Barkhausen: $|A\beta| = 1$, $\angle A\beta = 0°$</li>
+                <li>Wien Bridge: $f = 1/(2\pi RC)$, gain ≥ 3</li>
+                <li>MOSFET Sat: $I_D = \frac{1}{2}k_n(V_{GS}-V_{th})^2$</li>
+                <li>Feedback: $A_f = A/(1+A\beta)$</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 4: DIGITAL ELECTRONICS -->
+    <!-- ========================================================= -->
+    <section class="chapter" id="digital">
+        <div class="chapter-header">
+            <div class="chapter-number" style="background:var(--gradient-3)">04</div>
+            <div class="chapter-title-group">
+                <h2>Digital Electronics</h2>
+                <div class="chapter-desc">GATE weightage: 6–8 marks • Boolean algebra, sequential circuits</div>
+            </div>
+        </div>
+
+        <div class="card card-green">
+            <div class="card-title">🔢 Boolean Algebra & Logic Gates</div>
+            <div class="formula-grid formula-grid-3">
+                <div class="grid-item">
+                    <h4>Basic Laws</h4>
+                    <div class="formula-box">$A + A' = 1$</div>
+                    <div class="formula-box" style="margin-top:4px">$A \cdot A' = 0$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>De Morgan's</h4>
+                    <div class="formula-box">$(A+B)' = A' \cdot B'$</div>
+                    <div class="formula-box" style="margin-top:4px">$(AB)' = A' + B'$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Consensus</h4>
+                    <div class="formula-box">$AB + A'C + BC = AB + A'C$</div>
+                </div>
+            </div>
+
+            <div class="table-wrapper" style="margin-top:16px">
+                <table>
+                    <tr><th>Gate</th><th>Expression</th><th>Universal?</th><th># Transistors (CMOS)</th></tr>
+                    <tr><td>NOT</td><td>$\bar{A}$</td><td>No</td><td>2</td></tr>
+                    <tr><td>AND</td><td>$A \cdot B$</td><td>No</td><td>6</td></tr>
+                    <tr><td>OR</td><td>$A + B$</td><td>No</td><td>6</td></tr>
+                    <tr><td>NAND</td><td>$\overline{A \cdot B}$</td><td>✅ Yes</td><td>4</td></tr>
+                    <tr><td>NOR</td><td>$\overline{A + B}$</td><td>✅ Yes</td><td>4</td></tr>
+                    <tr><td>XOR</td><td>$A \oplus B$</td><td>No</td><td>8-12</td></tr>
+                </table>
+            </div>
+            <div class="callout callout-trick">
+                <div class="callout-title">💡 NAND/NOR Universal Trick</div>
+                NAND = NOT + AND + OR. NOR = NOT + OR + AND. You can build ANY circuit with only NAND or only NOR gates.
+            </div>
+        </div>
+
+        <div class="card card-green">
+            <div class="card-title">🔢 K-Map & Minimization</div>
+            <ul class="bullet-list">
+                <li>Group 1s in powers of 2 (1, 2, 4, 8…)</li>
+                <li>Larger groups = simpler expression</li>
+                <li>Don't-care (X) can be 0 or 1 — choose to make larger groups</li>
+                <li>SOP: group 1s. POS: group 0s.</li>
+                <li>For n-variable K-map: max $2^n$ cells</li>
+            </ul>
+            <div class="callout callout-gate">
+                <div class="callout-title">📝 GATE Pattern</div>
+                K-map with don't care conditions is a GATE favorite. Always use don't-cares to maximize group size. 3-4 variable K-maps are most common.
+            </div>
+        </div>
+
+        <div class="card card-green">
+            <div class="card-title">🔢 Combinational Circuits</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Multiplexer</h4>
+                    <p style="font-size:0.85rem;color:var(--text-secondary)">$2^n$-to-1 MUX has $n$ select lines.<br>Can implement ANY n+1 variable function using $2^n$:1 MUX.</p>
+                </div>
+                <div class="grid-item">
+                    <h4>Decoder</h4>
+                    <p style="font-size:0.85rem;color:var(--text-secondary)">$n$-to-$2^n$ decoder → generates all minterms.<br>Any function = OR of selected minterms.</p>
+                </div>
+                <div class="grid-item">
+                    <h4>Full Adder</h4>
+                    <div class="formula-box">$S = A \oplus B \oplus C_{in}$</div>
+                    <div class="formula-box" style="margin-top:6px">$C_{out} = AB + C_{in}(A \oplus B)$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Comparator</h4>
+                    <p style="font-size:0.85rem;color:var(--text-secondary)">$A = B$: XNOR all bits, AND results.<br>$A > B$: Check MSB first, cascade.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-green">
+            <div class="card-title">🔢 Sequential Circuits <span class="tag tag-gate">GATE Favorite</span></div>
+            <div class="table-wrapper">
+                <table>
+                    <tr><th>Flip-Flop</th><th>Characteristic Equation</th><th>Excitation</th></tr>
+                    <tr><td>SR</td><td>$Q^+ = S + \bar{R}Q$, $SR = 0$</td><td>$S=0,R=0→$ Hold</td></tr>
+                    <tr><td>JK</td><td>$Q^+ = J\bar{Q} + \bar{K}Q$</td><td>No invalid state</td></tr>
+                    <tr><td>D</td><td>$Q^+ = D$</td><td>Simplest FF</td></tr>
+                    <tr><td>T</td><td>$Q^+ = T \oplus Q$</td><td>$T=1→$ Toggle</td></tr>
+                </table>
+            </div>
+
+            <div class="formula-grid" style="margin-top:16px">
+                <div class="grid-item">
+                    <h4>Counter Design</h4>
+                    <p style="font-size:0.85rem;color:var(--text-secondary)">
+                        MOD-N counter: $N$ states, needs $\lceil\log_2 N\rceil$ flip-flops.<br>
+                        MOD-N frequency: $f_{out} = f_{in}/N$
+                    </p>
+                </div>
+                <div class="grid-item">
+                    <h4>Ring Counter vs Johnson</h4>
+                    <p style="font-size:0.85rem;color:var(--text-secondary)">
+                        Ring: $n$ FFs → $n$ states<br>
+                        Johnson: $n$ FFs → $2n$ states
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-green">
+            <div class="card-title">🔢 Number Systems & Codes</div>
+            <div class="formula-grid formula-grid-3">
+                <div class="grid-item">
+                    <h4>2's Complement</h4>
+                    <div class="formula-box">Invert all bits + 1</div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px">Range: $-2^{n-1}$ to $2^{n-1}-1$</p>
+                </div>
+                <div class="grid-item">
+                    <h4>1's Complement</h4>
+                    <div class="formula-box">Invert all bits</div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px">Has two zeros (+0, -0)</p>
+                </div>
+                <div class="grid-item">
+                    <h4>Gray Code</h4>
+                    <div class="formula-box">$G_i = B_i \oplus B_{i+1}$</div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px">Only 1 bit changes between adjacent</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="last-minute">
+            <h3>⏱ Last-Minute Revision — Digital Electronics</h3>
+            <ul>
+                <li>NAND & NOR are universal gates</li>
+                <li>De Morgan: $(AB)' = A'+B'$, $(A+B)' = A'B'$</li>
+                <li>$2^n$:1 MUX implements any (n+1)-variable function</li>
+                <li>D FF: $Q^+ = D$. JK: $Q^+ = J\bar{Q}+\bar{K}Q$. T: $Q^+ = T \oplus Q$</li>
+                <li>MOD-N needs $\lceil\log_2 N\rceil$ flip-flops</li>
+                <li>Ring: $n$ states. Johnson: $2n$ states (for $n$ FFs)</li>
+                <li>2's complement range: $-2^{n-1}$ to $2^{n-1}-1$</li>
+                <li>Full Adder: $S = A \oplus B \oplus C$, $C_{out} = AB + C(A \oplus B)$</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 5: CONTROL SYSTEMS -->
+    <!-- ========================================================= -->
+    <section class="chapter" id="control">
+        <div class="chapter-header">
+            <div class="chapter-number" style="background:linear-gradient(135deg,#06b6d4,#3b82f6)">05</div>
+            <div class="chapter-title-group">
+                <h2>Control Systems</h2>
+                <div class="chapter-desc">GATE weightage: 8–10 marks • Transfer functions, stability, root locus</div>
+            </div>
+        </div>
+
+        <div class="card card-blue">
+            <div class="card-title">🎯 Transfer Function & Block Diagram</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Closed-Loop TF</h4>
+                    <div class="formula-box highlight">$T(s) = \frac{G(s)}{1 + G(s)H(s)}$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Characteristic Equation</h4>
+                    <div class="formula-box">$1 + G(s)H(s) = 0$</div>
+                </div>
+            </div>
+            <div class="callout callout-trick">
+                <div class="callout-title">💡 Mason's Gain Formula</div>
+                $T = \frac{\sum_k P_k \Delta_k}{\Delta}$ where $\Delta = 1 - \sum L_i + \sum L_iL_j - \cdots$ (individual loops, non-touching loop pairs, etc.)
+            </div>
+        </div>
+
+        <div class="card card-blue">
+            <div class="card-title">🎯 Time-Domain Analysis</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Standard 2nd Order</h4>
+                    <div class="formula-box">$G(s) = \frac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2}$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Damping Conditions</h4>
+                    <p style="font-size:0.85rem;color:var(--text-secondary)">
+                        $\zeta = 0$: Undamped<br>
+                        $0 < \zeta < 1$: Underdamped<br>
+                        $\zeta = 1$: Critically damped<br>
+                        $\zeta > 1$: Overdamped
+                    </p>
+                </div>
+            </div>
+
+            <div class="table-wrapper" style="margin-top:16px">
+                <table>
+                    <tr><th>Parameter</th><th>Formula</th></tr>
+                    <tr><td>Peak Time</td><td>$t_p = \frac{\pi}{\omega_d} = \frac{\pi}{\omega_n\sqrt{1-\zeta^2}}$</td></tr>
+                    <tr><td>Rise Time</td><td>$t_r = \frac{\pi - \phi}{\omega_d}$, where $\phi = \cos^{-1}\zeta$</td></tr>
+                    <tr><td>Settling Time (2%)</td><td>$t_s = \frac{4}{\zeta\omega_n}$</td></tr>
+                    <tr><td>Settling Time (5%)</td><td>$t_s = \frac{3}{\zeta\omega_n}$</td></tr>
+                    <tr><td>Peak Overshoot</td><td>$M_p = e^{-\pi\zeta/\sqrt{1-\zeta^2}} \times 100\%$</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="card card-blue">
+            <div class="card-title">🎯 Steady-State Error <span class="tag tag-gate">Very Frequent</span></div>
+            <div class="table-wrapper">
+                <table>
+                    <tr><th>System Type</th><th>Step ($K_p$)</th><th>Ramp ($K_v$)</th><th>Parabolic ($K_a$)</th></tr>
+                    <tr><td>Type 0</td><td>$\frac{1}{1+K_p}$</td><td>$\infty$</td><td>$\infty$</td></tr>
+                    <tr><td>Type 1</td><td>$0$</td><td>$\frac{1}{K_v}$</td><td>$\infty$</td></tr>
+                    <tr><td>Type 2</td><td>$0$</td><td>$0$</td><td>$\frac{1}{K_a}$</td></tr>
+                </table>
+            </div>
+            <div class="formula-box" style="margin-top:12px">
+                <div class="formula-label">Error Constants</div>
+                $K_p = \lim_{s\to 0}G(s)H(s)$, $K_v = \lim_{s\to 0}sG(s)H(s)$, $K_a = \lim_{s\to 0}s^2G(s)H(s)$
+            </div>
+        </div>
+
+        <div class="card card-blue">
+            <div class="card-title">🎯 Stability Analysis</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Routh-Hurwitz</h4>
+                    <p style="font-size:0.85rem;color:var(--text-secondary)">
+                        All elements in 1st column must be <strong>positive</strong> for stability.<br>
+                        # sign changes = # RHP roots.<br>
+                        Row of zeros → auxiliary equation → $j\omega$-axis roots.
+                    </p>
+                </div>
+                <div class="grid-item">
+                    <h4>Root Locus Rules</h4>
+                    <ul class="bullet-list">
+                        <li>Starts at poles (K=0), ends at zeros (K=∞)</li>
+                        <li># branches = # poles</li>
+                        <li>Asymptote angles: $\frac{(2q+1)180°}{P-Z}$</li>
+                        <li>Centroid: $\frac{\sum \text{poles} - \sum \text{zeros}}{P-Z}$</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-blue">
+            <div class="card-title">🎯 Bode Plot & Frequency Response</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Gain Margin</h4>
+                    <div class="formula-box">$GM = -20\log|G(j\omega_{pc})|$ dB</div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px">At phase crossover: $\angle G(j\omega) = -180°$</p>
+                </div>
+                <div class="grid-item">
+                    <h4>Phase Margin</h4>
+                    <div class="formula-box">$PM = 180° + \angle G(j\omega_{gc})$</div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px">At gain crossover: $|G(j\omega)| = 1 (0\text{dB})$</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper" style="margin-top:16px">
+                <table>
+                    <tr><th>Term</th><th>Magnitude Slope</th><th>Phase Contribution</th></tr>
+                    <tr><td>$K$ (gain)</td><td>$20\log K$ (flat)</td><td>$0°$ (or $180°$ if K<0)</td></tr>
+                    <tr><td>$s$ (zero at origin)</td><td>+20 dB/dec</td><td>+90°</td></tr>
+                    <tr><td>$1/s$ (pole at origin)</td><td>−20 dB/dec</td><td>−90°</td></tr>
+                    <tr><td>$(1+s/\omega_z)$</td><td>+20 dB/dec after $\omega_z$</td><td>$0°$ to $+90°$</td></tr>
+                    <tr><td>$1/(1+s/\omega_p)$</td><td>−20 dB/dec after $\omega_p$</td><td>$0°$ to $-90°$</td></tr>
+                </table>
+            </div>
+            <div class="callout callout-tip">
+                <div class="callout-title">🎯 Stability from Bode Plot</div>
+                System is stable if both GM > 0 dB AND PM > 0°. Higher GM & PM = more stable.
+            </div>
+        </div>
+
+        <div class="card card-blue">
+            <div class="card-title">🎯 State-Space <span class="tag tag-important">Increasing Trend</span></div>
+            <div class="formula-box">
+                <div class="formula-label">State Equation</div>
+                $\dot{x} = Ax + Bu$, $y = Cx + Du$
+            </div>
+            <div class="formula-grid" style="margin-top:12px">
+                <div class="grid-item">
+                    <h4>Transfer Function</h4>
+                    <div class="formula-box">$G(s) = C(sI - A)^{-1}B + D$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>State Transition Matrix</h4>
+                    <div class="formula-box">$\phi(t) = e^{At} = \mathcal{L}^{-1}[(sI-A)^{-1}]$</div>
+                </div>
+            </div>
+            <div class="formula-grid" style="margin-top:12px">
+                <div class="grid-item">
+                    <h4>Controllability</h4>
+                    <div class="formula-box">$Q_c = [B \; AB \; A^2B \; \cdots \; A^{n-1}B]$</div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px">Controllable if rank($Q_c$) = $n$</p>
+                </div>
+                <div class="grid-item">
+                    <h4>Observability</h4>
+                    <div class="formula-box">$Q_o = [C^T \; A^TC^T \; \cdots \; (A^T)^{n-1}C^T]$</div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px">Observable if rank($Q_o$) = $n$</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="last-minute">
+            <h3>⏱ Last-Minute Revision — Control Systems</h3>
+            <ul>
+                <li>CLTF = $G/(1+GH)$. Char. eq: $1+GH = 0$</li>
+                <li>$M_p = e^{-\pi\zeta/\sqrt{1-\zeta^2}}$, $t_s(2\%) = 4/\zeta\omega_n$</li>
+                <li>Type 0: finite $e_{ss}$ for step. Type 1: zero for step, finite for ramp</li>
+                <li>Routh: 1st column sign changes = RHP roots</li>
+                <li>Root locus: starts at poles, ends at zeros</li>
+                <li>GM: measure at $-180°$. PM: measure at $0$ dB</li>
+                <li>Stable: GM > 0 dB AND PM > 0°</li>
+                <li>State space: $G(s) = C(sI-A)^{-1}B + D$</li>
+                <li>Controllable: rank$[B|AB|...|A^{n-1}B] = n$</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 6: EMFT -->
+    <!-- ========================================================= -->
+    <section class="chapter" id="emft">
+        <div class="chapter-header">
+            <div class="chapter-number" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">06</div>
+            <div class="chapter-title-group">
+                <h2>Electromagnetic Theory (EMFT)</h2>
+                <div class="chapter-desc">GATE weightage: 8–10 marks • Maxwell's equations, waveguides, antennas</div>
+            </div>
+        </div>
+
+        <div class="card card-orange">
+            <div class="card-title">🧲 Maxwell's Equations <span class="tag tag-important">Foundation</span></div>
+            <div class="table-wrapper">
+                <table>
+                    <tr><th>Law</th><th>Differential Form</th><th>Integral Form</th></tr>
+                    <tr><td>Gauss (E)</td><td>$\nabla \cdot \vec{D} = \rho_v$</td><td>$\oint \vec{D}\cdot d\vec{S} = Q_{enc}$</td></tr>
+                    <tr><td>Gauss (M)</td><td>$\nabla \cdot \vec{B} = 0$</td><td>$\oint \vec{B}\cdot d\vec{S} = 0$</td></tr>
+                    <tr><td>Faraday</td><td>$\nabla \times \vec{E} = -\frac{\partial \vec{B}}{\partial t}$</td><td>$\oint \vec{E}\cdot d\vec{l} = -\frac{d\Phi_B}{dt}$</td></tr>
+                    <tr><td>Ampere</td><td>$\nabla \times \vec{H} = \vec{J} + \frac{\partial \vec{D}}{\partial t}$</td><td>$\oint \vec{H}\cdot d\vec{l} = I + \frac{d\Phi_D}{dt}$</td></tr>
+                </table>
+            </div>
+            <div class="formula-box" style="margin-top:12px">
+                <div class="formula-label">Constitutive Relations</div>
+                $\vec{D} = \epsilon\vec{E}$, $\vec{B} = \mu\vec{H}$, $\vec{J} = \sigma\vec{E}$
+            </div>
+        </div>
+
+        <div class="card card-orange">
+            <div class="card-title">🧲 Electrostatics</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Coulomb's Law</h4>
+                    <div class="formula-box">$\vec{F} = \frac{Q_1 Q_2}{4\pi\epsilon r^2}\hat{r}$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Electric Field</h4>
+                    <div class="formula-box">$\vec{E} = -\nabla V$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Poisson's Equation</h4>
+                    <div class="formula-box">$\nabla^2 V = -\frac{\rho_v}{\epsilon}$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Laplace's Equation</h4>
+                    <div class="formula-box">$\nabla^2 V = 0$ (charge-free)</div>
+                </div>
+            </div>
+            <div class="formula-grid" style="margin-top:12px">
+                <div class="grid-item">
+                    <h4>Boundary Conditions</h4>
+                    <div class="formula-box">$E_{1t} = E_{2t}$ (tangential E)</div>
+                    <div class="formula-box" style="margin-top:6px">$D_{1n} - D_{2n} = \rho_s$ (normal D)</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Capacitance</h4>
+                    <div class="formula-box">$C = \frac{Q}{V} = \frac{\epsilon A}{d}$ (parallel plate)</div>
+                    <div class="formula-box" style="margin-top:6px">$W_E = \frac{1}{2}CV^2 = \frac{1}{2}\epsilon E^2 \cdot \text{vol}$</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-orange">
+            <div class="card-title">🧲 Electromagnetic Waves</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Wave Equation</h4>
+                    <div class="formula-box">$\nabla^2\vec{E} = \mu\epsilon\frac{\partial^2\vec{E}}{\partial t^2}$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Phase Velocity</h4>
+                    <div class="formula-box">$v_p = \frac{\omega}{\beta} = \frac{1}{\sqrt{\mu\epsilon}}$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Intrinsic Impedance</h4>
+                    <div class="formula-box">$\eta = \sqrt{\frac{\mu}{\epsilon}}$ (free space: $\eta_0 = 377\,\Omega$)</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Skin Depth</h4>
+                    <div class="formula-box highlight">$\delta = \frac{1}{\sqrt{\pi f\mu\sigma}}$</div>
+                </div>
+            </div>
+            <div class="formula-box important" style="margin-top:12px">
+                <div class="formula-label">Poynting Vector (Power Flow)</div>
+                $\vec{S} = \vec{E} \times \vec{H}$, $S_{avg} = \frac{|\vec{E}|^2}{2\eta}$ W/m²
+            </div>
+        </div>
+
+        <div class="card card-orange">
+            <div class="card-title">🧲 Transmission Lines <span class="tag tag-gate">GATE Favorite</span></div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Characteristic Impedance</h4>
+                    <div class="formula-box">$Z_0 = \sqrt{\frac{R+j\omega L}{G+j\omega C}}$</div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px">Lossless: $Z_0 = \sqrt{L/C}$</p>
+                </div>
+                <div class="grid-item">
+                    <h4>Reflection Coefficient</h4>
+                    <div class="formula-box highlight">$\Gamma = \frac{Z_L - Z_0}{Z_L + Z_0}$</div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px">$|\Gamma| = 0$: matched, $|\Gamma| = 1$: total reflection</p>
+                </div>
+            </div>
+            <div class="formula-grid" style="margin-top:12px">
+                <div class="grid-item">
+                    <h4>VSWR</h4>
+                    <div class="formula-box">$\text{VSWR} = \frac{1+|\Gamma|}{1-|\Gamma|}$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Input Impedance</h4>
+                    <div class="formula-box">$Z_{in} = Z_0\frac{Z_L + jZ_0\tan\beta l}{Z_0 + jZ_L\tan\beta l}$</div>
+                </div>
+            </div>
+
+            <div class="table-wrapper" style="margin-top:16px">
+                <table>
+                    <tr><th>Load</th><th>$\Gamma$</th><th>$Z_{in}$ (at $l = \lambda/4$)</th></tr>
+                    <tr><td>Short ($Z_L = 0$)</td><td>$-1$</td><td>$\infty$ (open)</td></tr>
+                    <tr><td>Open ($Z_L = \infty$)</td><td>$+1$</td><td>$0$ (short)</td></tr>
+                    <tr><td>Matched ($Z_L = Z_0$)</td><td>$0$</td><td>$Z_0$</td></tr>
+                </table>
+            </div>
+            <div class="callout callout-trick">
+                <div class="callout-title">💡 Quarter-Wave Transformer</div>
+                $Z_{in} = Z_0^2/Z_L$ at $l = \lambda/4$. For matching: $Z_0 = \sqrt{Z_{in} \cdot Z_L}$.
+            </div>
+        </div>
+
+        <div class="card card-orange">
+            <div class="card-title">🧲 Waveguides</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Rectangular Waveguide Cutoff</h4>
+                    <div class="formula-box">$f_c = \frac{1}{2\sqrt{\mu\epsilon}}\sqrt{\left(\frac{m}{a}\right)^2+\left(\frac{n}{b}\right)^2}$</div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px">Dominant mode: TE₁₀ ($f_c = \frac{c}{2a}$)</p>
+                </div>
+                <div class="grid-item">
+                    <h4>Guide Wavelength</h4>
+                    <div class="formula-box">$\lambda_g = \frac{\lambda}{\sqrt{1-(f_c/f)^2}}$</div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px">$\lambda_g > \lambda$ always!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="last-minute">
+            <h3>⏱ Last-Minute Revision — EMFT</h3>
+            <ul>
+                <li>$\nabla \cdot \vec{D} = \rho_v$, $\nabla \times \vec{E} = -\partial\vec{B}/\partial t$</li>
+                <li>$\nabla \times \vec{H} = \vec{J} + \partial\vec{D}/\partial t$ (displacement current!)</li>
+                <li>$\eta_0 = 377\,\Omega$, $c = 3\times 10^8$ m/s</li>
+                <li>$\Gamma = (Z_L - Z_0)/(Z_L + Z_0)$, VSWR = $(1+|\Gamma|)/(1-|\Gamma|)$</li>
+                <li>$\lambda/4$ transformer: $Z_0 = \sqrt{Z_1 Z_2}$</li>
+                <li>Short→Open, Open→Short at $\lambda/4$</li>
+                <li>Skin depth: $\delta = 1/\sqrt{\pi f\mu\sigma}$</li>
+                <li>Dominant mode TE₁₀: $f_c = c/(2a)$</li>
+                <li>$\lambda_g = \lambda/\sqrt{1-(f_c/f)^2}$</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 7: COMMUNICATIONS -->
+    <!-- ========================================================= -->
+    <section class="chapter" id="comm">
+        <div class="chapter-header">
+            <div class="chapter-number" style="background:linear-gradient(135deg,#ef4444,#f97316)">07</div>
+            <div class="chapter-title-group">
+                <h2>Communication Systems</h2>
+                <div class="chapter-desc">GATE weightage: 6–8 marks • Modulation, noise, digital comm</div>
+            </div>
+        </div>
+
+        <div class="card card-orange">
+            <div class="card-title">📡 Amplitude Modulation (AM)</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>AM Signal</h4>
+                    <div class="formula-box">$s(t) = A_c[1 + m\cos\omega_m t]\cos\omega_c t$</div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px">$m$ = modulation index = $A_m/A_c$</p>
+                </div>
+                <div class="grid-item">
+                    <h4>Power & Efficiency</h4>
+                    <div class="formula-box">$P_t = P_c\left(1 + \frac{m^2}{2}\right)$</div>
+                    <div class="formula-box" style="margin-top:6px">$\eta = \frac{m^2}{2+m^2} \times 100\%$</div>
+                </div>
+            </div>
+            <div class="formula-grid" style="margin-top:12px">
+                <div class="grid-item">
+                    <h4>Bandwidth</h4>
+                    <div class="formula-box">$BW_{AM} = 2f_m$</div>
+                    <div class="formula-box" style="margin-top:6px">$BW_{SSB} = f_m$, $BW_{VSB} \approx f_m$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Multiple Tones</h4>
+                    <div class="formula-box">$m_t = \sqrt{m_1^2 + m_2^2 + \cdots}$</div>
+                </div>
+            </div>
+            <div class="callout callout-mistake">
+                <div class="callout-title">⚠ Common Mistake</div>
+                For AM, max efficiency (at $m=1$) is only 33.3%. DSB-SC has 100% efficiency (no carrier). Don't confuse AM with DSB-SC!
+            </div>
+        </div>
+
+        <div class="card card-orange">
+            <div class="card-title">📡 Frequency Modulation (FM)</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>FM Signal</h4>
+                    <div class="formula-box">$s(t) = A_c\cos\left[\omega_c t + \beta\sin\omega_m t\right]$</div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px">$\beta = \Delta f/f_m$ = modulation index</p>
+                </div>
+                <div class="grid-item">
+                    <h4>Carson's Rule (BW)</h4>
+                    <div class="formula-box highlight">$BW_{FM} = 2(\Delta f + f_m) = 2f_m(\beta + 1)$</div>
+                </div>
+            </div>
+            <div class="callout callout-tip">
+                <div class="callout-title">🎯 NBFM vs WBFM</div>
+                NBFM: $\beta \ll 1$, $BW \approx 2f_m$ (like AM).<br>
+                WBFM: $\beta \gg 1$, $BW \approx 2\Delta f$.
+            </div>
+        </div>
+
+        <div class="card card-orange">
+            <div class="card-title">📡 Digital Communication</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Bit Error Rate</h4>
+                    <div class="formula-box">$P_e = Q\left(\sqrt{\frac{2E_b}{N_0}}\right)$ (BPSK/QPSK)</div>
+                    <div class="formula-box" style="margin-top:6px">$P_e = Q\left(\sqrt{\frac{E_b}{N_0}}\right)$ (BFSK)</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Channel Capacity (Shannon)</h4>
+                    <div class="formula-box important">$C = B\log_2\left(1 + \frac{S}{N}\right)$ bits/s</div>
+                </div>
+            </div>
+            <div class="formula-grid" style="margin-top:12px">
+                <div class="grid-item">
+                    <h4>Nyquist Rate (Digital)</h4>
+                    <div class="formula-box">$R_b = 2B\log_2 M$ (M-ary signaling)</div>
+                </div>
+                <div class="grid-item">
+                    <h4>PCM</h4>
+                    <div class="formula-box">$\text{SNR}_{PCM} = 6n + 1.76$ dB</div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px">$n$ = bits per sample. Each extra bit = +6 dB!</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper" style="margin-top:16px">
+                <table>
+                    <tr><th>Scheme</th><th>BW</th><th>BER</th><th>Notes</th></tr>
+                    <tr><td>BPSK</td><td>$2R_b$</td><td>$Q(\sqrt{2E_b/N_0})$</td><td>Most power efficient</td></tr>
+                    <tr><td>QPSK</td><td>$R_b$</td><td>Same as BPSK</td><td>Double BW efficiency of BPSK</td></tr>
+                    <tr><td>BFSK</td><td>$2R_b$</td><td>$Q(\sqrt{E_b/N_0})$</td><td>3 dB worse than BPSK</td></tr>
+                    <tr><td>DPSK</td><td>$2R_b$</td><td>$\frac{1}{2}e^{-E_b/N_0}$</td><td>Non-coherent</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="card card-orange">
+            <div class="card-title">📡 Noise</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Thermal Noise</h4>
+                    <div class="formula-box">$P_n = kTB$</div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px">$k = 1.38 \times 10^{-23}$ J/K</p>
+                </div>
+                <div class="grid-item">
+                    <h4>Noise Figure</h4>
+                    <div class="formula-box">$F = \frac{SNR_{in}}{SNR_{out}}$, $NF = 10\log F$ dB</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Friis Formula (Cascade)</h4>
+                    <div class="formula-box">$F_{total} = F_1 + \frac{F_2-1}{G_1} + \frac{F_3-1}{G_1G_2} + \cdots$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Noise Temperature</h4>
+                    <div class="formula-box">$T_e = (F-1)T_0$</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="last-minute">
+            <h3>⏱ Last-Minute Revision — Communications</h3>
+            <ul>
+                <li>AM: $BW = 2f_m$, $\eta_{max} = 33.3\%$ at $m=1$</li>
+                <li>FM: $BW = 2(\Delta f + f_m)$ (Carson's rule)</li>
+                <li>Shannon: $C = B\log_2(1+SNR)$</li>
+                <li>BPSK & QPSK have same BER: $Q(\sqrt{2E_b/N_0})$</li>
+                <li>PCM: each bit adds 6 dB to SNR</li>
+                <li>$P_n = kTB$, Friis: $F = F_1 + (F_2-1)/G_1 + ...$</li>
+                <li>$m_t = \sqrt{m_1^2 + m_2^2}$ for multiple tone AM</li>
+                <li>QPSK: half the BW of BPSK, same BER!</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 8: ELECTRONIC DEVICES -->
+    <!-- ========================================================= -->
+    <section class="chapter" id="devices">
+        <div class="chapter-header">
+            <div class="chapter-number" style="background:linear-gradient(135deg,#14b8a6,#06b6d4)">08</div>
+            <div class="chapter-title-group">
+                <h2>Electronic Devices</h2>
+                <div class="chapter-desc">GATE weightage: 6–8 marks • Semiconductor physics, PN junction, MOSFET</div>
+            </div>
+        </div>
+
+        <div class="card card-green">
+            <div class="card-title">💎 Semiconductor Basics</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Intrinsic Carrier Concentration</h4>
+                    <div class="formula-box">$n_i^2 = np$</div>
+                    <div class="formula-box" style="margin-top:6px">$n_i = BT^{3/2}e^{-E_g/2kT}$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Fermi Level</h4>
+                    <div class="formula-box">$n = n_i\,e^{(E_F - E_i)/kT}$</div>
+                    <div class="formula-box" style="margin-top:6px">$p = n_i\,e^{(E_i - E_F)/kT}$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Drift Current</h4>
+                    <div class="formula-box">$J_{drift} = q(n\mu_n + p\mu_p)E = \sigma E$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Diffusion Current</h4>
+                    <div class="formula-box">$J_{diff} = qD_n\frac{dn}{dx} - qD_p\frac{dp}{dx}$</div>
+                </div>
+            </div>
+            <div class="formula-box important" style="margin-top:12px">
+                <div class="formula-label">Einstein Relation</div>
+                $\frac{D_n}{\mu_n} = \frac{D_p}{\mu_p} = \frac{kT}{q} = V_T \approx 26\text{mV}$ at 300K
+            </div>
+        </div>
+
+        <div class="card card-green">
+            <div class="card-title">💎 PN Junction</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Built-in Potential</h4>
+                    <div class="formula-box">$V_{bi} = V_T\ln\frac{N_A N_D}{n_i^2}$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Depletion Width</h4>
+                    <div class="formula-box">$W = \sqrt{\frac{2\epsilon_s(V_{bi}-V)}{q}\left(\frac{1}{N_A}+\frac{1}{N_D}\right)}$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Junction Capacitance</h4>
+                    <div class="formula-box">$C_j = \frac{C_{j0}}{\left(1 - V/V_{bi}\right)^{1/n}}$</div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px">$n = 1/2$ (abrupt), $n = 1/3$ (graded)</p>
+                </div>
+                <div class="grid-item">
+                    <h4>Diffusion Capacitance</h4>
+                    <div class="formula-box">$C_d = \frac{\tau_T}{r_d} = \frac{\tau_T I_D}{V_T}$</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-green">
+            <div class="card-title">💎 MOSFET Device Physics <span class="tag tag-gate">High Weightage</span></div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Threshold Voltage</h4>
+                    <div class="formula-box">$V_{th} = V_{FB} + 2\phi_F + \frac{\sqrt{2\epsilon_s qN_A(2\phi_F)}}{C_{ox}}$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Body Effect</h4>
+                    <div class="formula-box">$V_{th} = V_{th0} + \gamma(\sqrt{2\phi_F + V_{SB}} - \sqrt{2\phi_F})$</div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px">$\gamma = \sqrt{2q\epsilon_s N_A}/C_{ox}$ (body coefficient)</p>
+                </div>
+            </div>
+            <div class="formula-grid" style="margin-top:12px">
+                <div class="grid-item">
+                    <h4>CMOS Power</h4>
+                    <div class="formula-box highlight">$P_{dynamic} = \alpha C_L V_{DD}^2 f$</div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px">$\alpha$ = activity factor</p>
+                </div>
+                <div class="grid-item">
+                    <h4>CMOS Inverter</h4>
+                    <div class="formula-box">$V_M = \frac{V_{DD}(r + V_{tp} + V_{tn})}{1+r}$</div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px">If matched ($k_n = k_p$): $V_M = V_{DD}/2$</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-green">
+            <div class="card-title">💎 Special Devices</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Solar Cell</h4>
+                    <div class="formula-box">$I = I_L - I_s(e^{V/nV_T} - 1)$</div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px">$V_{OC} = V_T\ln(I_L/I_s + 1)$</p>
+                </div>
+                <div class="grid-item">
+                    <h4>LED</h4>
+                    <p style="font-size:0.85rem;color:var(--text-secondary)">$\lambda = \frac{hc}{E_g} = \frac{1.24}{E_g(\text{eV})}$ μm<br>Direct bandgap required (GaAs, InP, GaN)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="last-minute">
+            <h3>⏱ Last-Minute Revision — Electronic Devices</h3>
+            <ul>
+                <li>$n_i^2 = np$ always. $V_T = kT/q = 26$mV at 300K</li>
+                <li>$V_{bi} = V_T\ln(N_AN_D/n_i^2)$</li>
+                <li>Einstein: $D/\mu = V_T$</li>
+                <li>$J_{total} = J_{drift} + J_{diffusion}$</li>
+                <li>MOSFET: $V_{th}$ increases with body effect ($V_{SB} > 0$)</li>
+                <li>CMOS power: $P = \alpha C V_{DD}^2 f$ (dynamic) + leakage</li>
+                <li>Depletion width $\propto \sqrt{V_{bi} - V}$ (reverse bias widens)</li>
+                <li>LED wavelength: $\lambda = 1.24/E_g$ μm</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 9: ENGINEERING MATHEMATICS -->
+    <!-- ========================================================= -->
+    <section class="chapter" id="math">
+        <div class="chapter-header">
+            <div class="chapter-number" style="background:var(--gradient-1)">09</div>
+            <div class="chapter-title-group">
+                <h2>Engineering Mathematics</h2>
+                <div class="chapter-desc">GATE weightage: 13 marks (fixed!) • Highest guaranteed scoring area</div>
+            </div>
+        </div>
+
+        <div class="card card-blue">
+            <div class="card-title">📐 Linear Algebra <span class="tag tag-gate">4-5 Marks</span></div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Eigenvalues</h4>
+                    <div class="formula-box">$|A - \lambda I| = 0$</div>
+                    <div class="formula-box" style="margin-top:6px">$\sum\lambda_i = \text{trace}(A)$, $\prod\lambda_i = \det(A)$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Cayley-Hamilton</h4>
+                    <div class="formula-box">Every matrix satisfies its own characteristic equation.</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Matrix Properties</h4>
+                    <p style="font-size:0.85rem;color:var(--text-secondary)">
+                        $\det(AB) = \det A \cdot \det B$<br>
+                        $(AB)^{-1} = B^{-1}A^{-1}$<br>
+                        $\text{rank}(A) + \text{nullity}(A) = n$
+                    </p>
+                </div>
+                <div class="grid-item">
+                    <h4>System of Equations $Ax = b$</h4>
+                    <p style="font-size:0.85rem;color:var(--text-secondary)">
+                        Consistent: rank$(A)$ = rank$([A|b])$<br>
+                        Unique: rank = $n$<br>
+                        Infinite: rank < $n$
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-blue">
+            <div class="card-title">📐 Calculus</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Maxima/Minima (2 variables)</h4>
+                    <p style="font-size:0.85rem;color:var(--text-secondary)">$f_x = 0, f_y = 0$ (critical points)<br>
+                    $D = f_{xx}f_{yy} - (f_{xy})^2$<br>
+                    $D > 0, f_{xx} > 0$: Minimum<br>
+                    $D > 0, f_{xx} < 0$: Maximum<br>
+                    $D < 0$: Saddle point</p>
+                </div>
+                <div class="grid-item">
+                    <h4>Important Integrals</h4>
+                    <div class="formula-box">$\int_0^{\infty}e^{-x^2}dx = \frac{\sqrt{\pi}}{2}$</div>
+                    <div class="formula-box" style="margin-top:6px">$\int_0^{\pi/2}\sin^n x\,dx = \int_0^{\pi/2}\cos^n x\,dx$</div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px">Walli's formula: multiply fractions descending by 2</p>
+                </div>
+            </div>
+            <div class="formula-grid" style="margin-top:12px">
+                <div class="grid-item">
+                    <h4>Line Integral Theorems</h4>
+                    <div class="formula-box">Green's: $\oint_C (Pdx + Qdy) = \iint_R \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dA$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Divergence Theorem</h4>
+                    <div class="formula-box">$\oint_S \vec{F}\cdot d\vec{S} = \iiint_V (\nabla\cdot\vec{F})\,dV$</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-blue">
+            <div class="card-title">📐 Differential Equations</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>1st Order Linear</h4>
+                    <div class="formula-box">$\frac{dy}{dx} + P(x)y = Q(x)$</div>
+                    <div class="formula-box" style="margin-top:6px">IF $= e^{\int P\,dx}$, Solution: $y \cdot \text{IF} = \int Q \cdot \text{IF}\,dx$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>2nd Order (constant coeff)</h4>
+                    <div class="formula-box">$ay'' + by' + cy = 0$</div>
+                    <p style="font-size:0.85rem;color:var(--text-secondary);margin-top:6px">
+                        Distinct roots $m_1,m_2$: $y = c_1e^{m_1x}+c_2e^{m_2x}$<br>
+                        Repeated: $y = (c_1+c_2x)e^{mx}$<br>
+                        Complex $\alpha\pm j\beta$: $y = e^{\alpha x}(c_1\cos\beta x + c_2\sin\beta x)$
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-blue">
+            <div class="card-title">📐 Probability & Statistics <span class="tag tag-gate">2-3 Marks Every Year</span></div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Bayes' Theorem</h4>
+                    <div class="formula-box">$P(A|B) = \frac{P(B|A)\cdot P(A)}{P(B)}$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Mean & Variance</h4>
+                    <div class="formula-box">$\text{Var}(X) = E[X^2] - (E[X])^2$</div>
+                </div>
+            </div>
+            <div class="table-wrapper" style="margin-top:16px">
+                <table>
+                    <tr><th>Distribution</th><th>Mean</th><th>Variance</th><th>PMF/PDF</th></tr>
+                    <tr><td>Binomial</td><td>$np$</td><td>$np(1-p)$</td><td>$\binom{n}{k}p^k(1-p)^{n-k}$</td></tr>
+                    <tr><td>Poisson</td><td>$\lambda$</td><td>$\lambda$</td><td>$\frac{e^{-\lambda}\lambda^k}{k!}$</td></tr>
+                    <tr><td>Gaussian</td><td>$\mu$</td><td>$\sigma^2$</td><td>$\frac{1}{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/2\sigma^2}$</td></tr>
+                    <tr><td>Uniform $[a,b]$</td><td>$\frac{a+b}{2}$</td><td>$\frac{(b-a)^2}{12}$</td><td>$\frac{1}{b-a}$</td></tr>
+                    <tr><td>Exponential</td><td>$1/\lambda$</td><td>$1/\lambda^2$</td><td>$\lambda e^{-\lambda x}$</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="card card-blue">
+            <div class="card-title">📐 Complex Analysis</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Cauchy-Riemann</h4>
+                    <div class="formula-box">$\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y}$, $\frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x}$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Residue Theorem</h4>
+                    <div class="formula-box">$\oint_C f(z)\,dz = 2\pi j\sum\text{Res}(z_k)$</div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px">Simple pole: $\text{Res} = \lim_{z\to z_0}(z-z_0)f(z)$</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="last-minute">
+            <h3>⏱ Last-Minute Revision — Engg. Mathematics</h3>
+            <ul>
+                <li>$\sum\lambda = \text{trace}$, $\prod\lambda = \det$</li>
+                <li>Cayley-Hamilton: matrix satisfies its own char. equation</li>
+                <li>rank + nullity = $n$</li>
+                <li>IF for 1st order: $e^{\int P\,dx}$</li>
+                <li>Bayes: $P(A|B) = P(B|A)\cdot P(A)/P(B)$</li>
+                <li>Poisson: mean = variance = $\lambda$</li>
+                <li>Gaussian $\int = 68\%$ (1σ), $95.4\%$ (2σ), $99.7\%$ (3σ)</li>
+                <li>Cauchy-Riemann: $u_x = v_y$, $u_y = -v_x$</li>
+                <li>Residue: $\oint f(z)dz = 2\pi j \sum \text{Res}$</li>
+                <li>Green's, Stokes, Divergence theorems — know when to use which!</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 10: APTITUDE -->
+    <!-- ========================================================= -->
+    <section class="chapter" id="aptitude">
+        <div class="chapter-header">
+            <div class="chapter-number" style="background:var(--gradient-2)">10</div>
+            <div class="chapter-title-group">
+                <h2>General Aptitude</h2>
+                <div class="chapter-desc">GATE weightage: 15 marks (fixed!) • Easy marks if prepared well</div>
+            </div>
+        </div>
+
+        <div class="card card-purple">
+            <div class="card-title">🧠 Quantitative Aptitude</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Percentage</h4>
+                    <div class="formula-box">$\%\text{change} = \frac{\text{New} - \text{Old}}{\text{Old}} \times 100$</div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px">Successive: $a\%$ then $b\%$ = $a + b + \frac{ab}{100}$</p>
+                </div>
+                <div class="grid-item">
+                    <h4>Profit & Loss</h4>
+                    <div class="formula-box">$\text{Profit}\% = \frac{SP - CP}{CP} \times 100$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Simple & Compound Interest</h4>
+                    <div class="formula-box">$SI = \frac{PRT}{100}$</div>
+                    <div class="formula-box" style="margin-top:6px">$CI = P\left(1+\frac{R}{100}\right)^T - P$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Speed, Time, Distance</h4>
+                    <div class="formula-box">$D = S \times T$</div>
+                    <p style="font-size:0.78rem;color:var(--text-muted);margin-top:6px">Avg speed for equal distances: $\frac{2S_1S_2}{S_1+S_2}$</p>
+                </div>
+            </div>
+
+            <div class="formula-grid" style="margin-top:12px">
+                <div class="grid-item">
+                    <h4>Work & Time</h4>
+                    <div class="formula-box">If A does in $a$ days, B in $b$ days:</div>
+                    <div class="formula-box" style="margin-top:6px">Together: $\frac{ab}{a+b}$ days</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Permutation & Combination</h4>
+                    <div class="formula-box">$^nP_r = \frac{n!}{(n-r)!}$, $^nC_r = \frac{n!}{r!(n-r)!}$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Probability</h4>
+                    <div class="formula-box">$P(A \cup B) = P(A) + P(B) - P(A \cap B)$</div>
+                </div>
+                <div class="grid-item">
+                    <h4>Ratio & Proportion</h4>
+                    <p style="font-size:0.85rem;color:var(--text-secondary)">
+                        If $\frac{a}{b} = \frac{c}{d}$, then $ad = bc$<br>
+                        Componendo: $\frac{a+b}{b} = \frac{c+d}{d}$<br>
+                        Dividendo: $\frac{a-b}{b} = \frac{c-d}{d}$
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-purple">
+            <div class="card-title">🧠 Verbal Ability</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Grammar Rules</h4>
+                    <ul class="bullet-list">
+                        <li>Subject-verb agreement (singular/plural)</li>
+                        <li>Tense consistency within paragraphs</li>
+                        <li>Parallel structure in lists</li>
+                        <li>"Neither...nor" → verb matches closer noun</li>
+                        <li>"Each/Every/Either" → singular verb</li>
+                    </ul>
+                </div>
+                <div class="grid-item">
+                    <h4>Common Confusions</h4>
+                    <ul class="bullet-list">
+                        <li>affect (verb) vs effect (noun)</li>
+                        <li>principal (main) vs principle (rule)</li>
+                        <li>complement vs compliment</li>
+                        <li>stationary vs stationery</li>
+                        <li>their/there/they're</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="callout callout-tip">
+                <div class="callout-title">🎯 Reading Comprehension Strategy</div>
+                1. Read questions first → know what to look for.<br>
+                2. Read passage with purpose → mark key lines.<br>
+                3. Eliminate extreme options ("always", "never").<br>
+                4. Answer based on passage, NOT general knowledge.
+            </div>
+        </div>
+
+        <div class="card card-purple">
+            <div class="card-title">🧠 Logical Reasoning</div>
+            <div class="formula-grid">
+                <div class="grid-item">
+                    <h4>Syllogisms</h4>
+                    <p style="font-size:0.85rem;color:var(--text-secondary)">
+                        All A are B + All B are C → All A are C ✓<br>
+                        Some A are B + All B are C → Some A are C ✓<br>
+                        No A are B + All B are C → No A are C ✓<br>
+                        <strong>Trick:</strong> Use Venn diagrams for quick solving!
+                    </p>
+                </div>
+                <div class="grid-item">
+                    <h4>Blood Relations</h4>
+                    <p style="font-size:0.85rem;color:var(--text-secondary)">
+                        Draw family trees step by step.<br>
+                        Watch for gender indicators.<br>
+                        Father's brother = Uncle, not Father.<br>
+                        <strong>Tip:</strong> Use M/F symbols, connect with lines.
+                    </p>
+                </div>
+                <div class="grid-item">
+                    <h4>Data Interpretation</h4>
+                    <p style="font-size:0.85rem;color:var(--text-secondary)">
+                        Approximate first, calculate last.<br>
+                        Use fractions: $1/3 \approx 33\%$, $1/4 = 25\%$, $1/5 = 20\%$<br>
+                        <strong>Quick %:</strong> 10% → ÷10, 5% → half of 10%, 1% → ÷100
+                    </p>
+                </div>
+                <div class="grid-item">
+                    <h4>Seating Arrangement</h4>
+                    <p style="font-size:0.85rem;color:var(--text-secondary)">
+                        Circular: fix one person, place others relative.<br>
+                        Linear: use boxes for positions.<br>
+                        Always use clues in order of definiteness.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="last-minute">
+            <h3>⏱ Last-Minute Revision — Aptitude</h3>
+            <ul>
+                <li>Successive %: $a + b + ab/100$</li>
+                <li>Average speed (equal dist) = $2S_1S_2/(S_1+S_2)$</li>
+                <li>Work together: $ab/(a+b)$ days</li>
+                <li>$^nC_r = ^nC_{n-r}$, $^nC_0 = ^nC_n = 1$</li>
+                <li>CI - SI (2 years) = $P(R/100)^2$</li>
+                <li>For RC: read questions first, eliminate extremes</li>
+                <li>Syllogisms: draw Venn diagrams!</li>
+                <li>Data interpretation: approximate, don't calculate!</li>
+                <li>15 marks = easy scoring → don't skip!</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <div class="divider"></div>
+    <div style="text-align:center;padding:40px 0;color:var(--text-muted);font-size:0.82rem;">
+        <p style="font-family:'Outfit',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:8px;background:var(--gradient-1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">
+            GATE 2027 ECE — Topper's Formula Bible
+        </p>
+        <p>Made with 💙 for your GATE preparation journey</p>
+        <p style="margin-top:8px">Revise all 10 subjects in 1–2 hours before the exam. You've got this! 🚀</p>
+        <p style="margin-top:16px;font-size:0.72rem;color:var(--text-muted)">Last updated: June 2025 • All formulas verified against GATE syllabus</p>
+    </div>
+
+</main>
+
+<!-- Share / Download Toolbar -->
+<div class="share-toolbar" id="shareToolbar">
+    <span class="share-toolbar-label">Share</span>
+    <button onclick="downloadPDF()" class="share-btn share-btn-pdf">
+        <span class="btn-icon">📄</span> <span class="btn-label">Save PDF</span>
+    </button>
+    <button onclick="downloadHTML()" class="share-btn share-btn-html">
+        <span class="btn-icon">💾</span> <span class="btn-label">Download File</span>
+    </button>
+    <button onclick="copyPageLink()" class="share-btn share-btn-copy">
+        <span class="btn-icon">🔗</span> <span class="btn-label">Copy Link</span>
+    </button>
+    <button onclick="shareWhatsApp()" class="share-btn share-btn-wa">
+        <span class="btn-icon">💬</span> <span class="btn-label">WhatsApp</span>
+    </button>
+    <button onclick="shareTelegram()" class="share-btn share-btn-tg">
+        <span class="btn-icon">✈️</span> <span class="btn-label">Telegram</span>
+    </button>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Back to Top -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+    // === Toast Notification ===
+    function showToast(message, icon = '✅') {
+        const toast = document.getElementById('toast');
+        toast.innerHTML = `<span>${icon}</span> ${message}`;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    // === Download as PDF (Print) ===
+    function downloadPDF() {
+        showToast('Opening print dialog — choose "Save as PDF"', '📄');
+        setTimeout(() => window.print(), 500);
+    }
+
+    // === Download HTML File ===
+    function downloadHTML() {
+        try {
+            const htmlContent = document.documentElement.outerHTML;
+            const blob = new Blob(['<!DOCTYPE html>\n' + htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'GATE_2027_ECE_Formula_Bible.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Downloaded! Share this file with your friends 🎉', '💾');
+        } catch (e) {
+            showToast('Download failed — try right-click → Save As', '⚠️');
+        }
+    }
+
+    // === Copy Page Link ===
+    function copyPageLink() {
+        const url = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(() => {
+                showToast('Link copied to clipboard!', '🔗');
+            }).catch(() => {
+                fallbackCopy(url);
+            });
+        } else {
+            fallbackCopy(url);
+        }
+    }
+
+    function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+            document.execCommand('copy');
+            showToast('Link copied to clipboard!', '🔗');
+        } catch (e) {
+            showToast('Could not copy — try manually', '⚠️');
+        }
+        document.body.removeChild(ta);
+    }
+
+    // === Share on WhatsApp ===
+    function shareWhatsApp() {
+        const text = encodeURIComponent('🔥 GATE 2027 ECE Topper\'s Formula Bible — 500+ formulas, all 10 subjects, shortcuts & tricks in one page!\n\nCheck it out: ' + window.location.href);
+        window.open('https://wa.me/?text=' + text, '_blank');
+        showToast('Opening WhatsApp...', '💬');
+    }
+
+    // === Share on Telegram ===
+    function shareTelegram() {
+        const text = encodeURIComponent('🔥 GATE 2027 ECE Formula Bible — Complete revision guide!');
+        const url = encodeURIComponent(window.location.href);
+        window.open(`https://t.me/share/url?url=${url}&text=${text}`, '_blank');
+        showToast('Opening Telegram...', '✈️');
+    }
+
+    // === Native Share API (if supported) ===
+    async function nativeShare() {
+        if (navigator.share) {
+            try {
+                await navigator.share({
+                    title: 'GATE 2027 ECE — Topper\'s Formula Bible',
+                    text: '500+ formulas, all 10 subjects, shortcuts & tricks — your complete GATE ECE revision guide!',
+                    url: window.location.href
+                });
+                showToast('Shared successfully!', '🎉');
+            } catch (e) {
+                if (e.name !== 'AbortError') showToast('Share cancelled', 'ℹ️');
+            }
+        }
+    }
+
+    // === Sidebar Toggle ===
+    function toggleSidebar() {
+        document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    // === Active Nav Link ===
+    const sections = document.querySelectorAll('.chapter');
+    const navLinks = document.querySelectorAll('.nav-link');
+    let completedSections = new Set();
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const id = entry.target.id;
+                navLinks.forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('data-section') === id);
+                });
+                completedSections.add(id);
+                updateProgress();
+            }
+        });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+
+    sections.forEach(section => observer.observe(section));
+
+    // === Progress Bar ===
+    function updateProgress() {
+        const total = sections.length;
+        const done = completedSections.size;
+        const pct = Math.round((done / total) * 100);
+        document.getElementById('progressFill').style.width = pct + '%';
+    }
+
+    // === Back to Top + Share Toolbar visibility ===
+    window.addEventListener('scroll', () => {
+        const btn = document.getElementById('backToTop');
+        const toolbar = document.getElementById('shareToolbar');
+        const show = window.scrollY > 400;
+        btn.classList.toggle('visible', show);
+        toolbar.classList.toggle('visible', show);
+    });
+
+    // Show toolbar after a short delay on load
+    setTimeout(() => {
+        document.getElementById('shareToolbar').classList.add('visible');
+    }, 2000);
+
+    // === Collapsibles ===
+    document.querySelectorAll('.collapsible-toggle').forEach(toggle => {
+        toggle.addEventListener('click', () => {
+            toggle.classList.toggle('open');
+            const content = toggle.nextElementSibling;
+            content.classList.toggle('open');
+        });
+    });
+
+    // === Search ===
+    function searchTopics() {
+        const query = document.getElementById('searchInput').value.toLowerCase();
+        navLinks.forEach(link => {
+            const text = link.textContent.toLowerCase();
+            link.style.display = text.includes(query) ? 'flex' : 'none';
+        });
+    }
+
+    // === Close sidebar on mobile when clicking a link ===
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            if (window.innerWidth <= 768) {
+                document.getElementById('sidebar').classList.remove('open');
+            }
+        });
+    });
+
+    // === Animate cards on scroll ===
+    const cardObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.animation = 'fadeInUp 0.5s ease forwards';
+                cardObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.card').forEach(card => {
+        card.style.opacity = '0';
+        cardObserver.observe(card);
+    });
+</script>
+
+</body>
+</html>
